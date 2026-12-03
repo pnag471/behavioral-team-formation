@@ -10,10 +10,24 @@ interface Message {
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
+// Pull FastAPI's `detail` out of an error response so the user sees the real cause.
+async function errorDetail(res: Response): Promise<string> {
+  try {
+    const body = await res.json()
+    return typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail ?? body)
+  } catch {
+    return `${res.status} ${res.statusText}`
+  }
+}
+
 export default function InterviewPage() {
   const router = useRouter()
   const [name, setName] = useState('')
   const [nameSubmitted, setNameSubmitted] = useState(false)
+  // The server issues session_id in /conversation/start and keys the live chat by it, so we
+  // must use that id (not a client-generated one). Persistence: a fresh session per page load.
+  // Resuming after a reload would also need the message history and the server's in-memory
+  // chat, which a reload loses, so storing only the id would not resume anything.
   const [sessionId, setSessionId] = useState('')
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
@@ -37,6 +51,10 @@ export default function InterviewPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ student_name: name }),
       })
+      if (!res.ok) {
+        setError(`Could not start the interview: ${await errorDetail(res)}`)
+        return
+      }
       const data = await res.json()
       setSessionId(data.session_id)
       setMessages([{ role: 'interviewer', content: data.message }])
@@ -71,7 +89,16 @@ export default function InterviewPage() {
           history: newMessages,
         }),
       })
+      if (!res.ok) {
+        // Roll back so history never holds a student turn with no interviewer reply.
+        setMessages(messages)
+        setInput(studentMessage)
+        setError(`Message not sent: ${await errorDetail(res)}`)
+        return
+      }
+      setError('')
       const data = await res.json()
+      // `message` is ConversationResponse.message; the same entry feeds the bubble and the history.
       const updated: Message[] = [
         ...newMessages,
         { role: 'interviewer', content: data.message },
@@ -94,6 +121,10 @@ export default function InterviewPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(messages),
       })
+      if (!res.ok) {
+        setError(`Failed to extract profile: ${await errorDetail(res)}`)
+        return
+      }
       const data = await res.json()
       router.push(`/profile/${data.student_id}`)
     } catch {
