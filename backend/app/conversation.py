@@ -131,6 +131,63 @@ def start_conversation(request: ConversationStartRequest):
     )
 
 
+INTERVIEW_SCENARIO_ID = "conversational_interview"
+
+
+def save_interview_transcript(db, session_id: str, student_id: str, transcript: str) -> None:
+    """Insert or update the session's transcript row in `responses`.
+
+    One row per session: (assessment_id, scenario_id) is unique. /turn writes it
+    when the interview completes; /extract later overwrites it with the real
+    student_id. The caller commits.
+    """
+    row = (db.query(ResponseDB)
+           .filter(ResponseDB.assessment_id == session_id,
+                   ResponseDB.scenario_id == INTERVIEW_SCENARIO_ID)
+           .first())
+    if row is None:
+        db.add(ResponseDB(
+            id=str(uuid_lib.uuid4()),
+            assessment_id=session_id,
+            student_id=student_id,
+            scenario_id=INTERVIEW_SCENARIO_ID,
+            option_id="n/a",
+            response_text=transcript,
+        ))
+    else:
+        row.student_id = student_id
+        row.response_text = transcript
+
+
+def _persist_completed_interview(request: ConversationTurnRequest, closing_message: str) -> None:
+    """Save the full transcript the moment the interview completes, so it survives
+    even if the student never clicks "Generate My Profile" (which runs /extract).
+
+    `request.history` already ends with the student's final answer (the frontend
+    sends the updated list); the closing interviewer line is appended so the row
+    matches what /extract later receives. Transcript only: no extraction, no scoring.
+    """
+    history = list(request.history) + [ConversationTurn(role="interviewer", content=closing_message)]
+    db = db_module.SessionLocal()
+    try:
+        save_interview_transcript(db, request.session_id, f"pending_{request.session_id}",
+                                  format_transcript(history, request.student_name))
+        db.commit()
+    except Exception as e:
+        # Don't fail the student's turn over this; the profile button still saves via /extract.
+        db.rollback()
+        print(f"WARNING: could not save transcript for session {request.session_id}: "
+              f"{type(e).__name__}: {e}")
+    finally:
+        db.close()
+
+
+def _turn_response(request: ConversationTurnRequest, message: str, is_complete: bool) -> ConversationResponse:
+    if is_complete:
+        _persist_completed_interview(request, message)
+    return ConversationResponse(message=message, is_complete=is_complete, session_id=request.session_id)
+
+
 @router.post("/turn", response_model=ConversationResponse)
 def conversation_turn(request: ConversationTurnRequest):
     """Process one student message and return the next interviewer message."""
@@ -138,10 +195,10 @@ def conversation_turn(request: ConversationTurnRequest):
 
     # Hard turn cap — force close before building or calling anything
     if len(request.history) >= MAX_INTERVIEW_HISTORY:
-        return ConversationResponse(
-            message="That's everything I needed — thanks for being so open about all of this. I'll put together your profile now.",
-            is_complete=True,
-            session_id=request.session_id,
+        return _turn_response(
+            request,
+            "That's everything I needed — thanks for being so open about all of this. I'll put together your profile now.",
+            True,
         )
 
     chat = _active_sessions.get(request.session_id)
@@ -190,11 +247,7 @@ def conversation_turn(request: ConversationTurnRequest):
             "i'll put together your profile",
             "based on our conversation",
         ])
-        return ConversationResponse(
-            message=interviewer_message,
-            is_complete=is_complete,
-            session_id=request.session_id,
-        )
+        return _turn_response(request, interviewer_message, is_complete)
 
     # send just the new message
     response = chat.send_message(request.message)
@@ -213,11 +266,7 @@ def conversation_turn(request: ConversationTurnRequest):
         "based on our conversation",
     ])
 
-    return ConversationResponse(
-        message=interviewer_message,
-        is_complete=is_complete,
-        session_id=request.session_id,
-    )
+    return _turn_response(request, interviewer_message, is_complete)
 
 
 
@@ -535,14 +584,9 @@ def extract_signature(session_id: str, student_name: str, history: List[Conversa
             session.status = "complete"
             session.student_id = student_id
 
-        db.add(ResponseDB(
-            id=str(uuid_lib.uuid4()),
-            assessment_id=session_id,
-            student_id=student_id,
-            scenario_id="conversational_interview",
-            option_id="n/a",
-            response_text=transcript,
-        ))
+        # /turn may already have saved this session's transcript; update it rather than
+        # inserting a second row (that would violate the unique constraint).
+        save_interview_transcript(db, session_id, student_id, transcript)
 
         db.add(BehavioralSignatureDB(
             id=str(uuid_lib.uuid4()),

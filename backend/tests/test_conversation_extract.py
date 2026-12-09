@@ -22,7 +22,7 @@ import app.conversation as conversation
 import app.database as db_module
 from app.database import (
     Base, BehavioralSignatureDB, DimensionScoreDB, EvidenceUnitDB, ExtractionRunDB,
-    ProfileVersionDB, StudentDB,
+    ProfileVersionDB, ResponseDB, StudentDB,
 )
 from app.main import app
 from scoring.dimension_scorer import get_rubric, score
@@ -338,4 +338,24 @@ def test_non_retryable_api_error_is_502_and_run_persisted(run_extract, db_sessio
     run = db.query(ExtractionRunDB).one()
     assert run.raw_response is None and "400" in run.params_json["error"]
     assert db.query(StudentDB).count() == 0
+    db.close()
+
+
+def test_extract_after_autosave_updates_the_saved_transcript(run_extract, db_session_factory):
+    # /turn already saved the transcript when the interview completed; /extract must
+    # update that row (unique per session) rather than fail inserting a second one.
+    db = db_session_factory()
+    conversation.save_interview_transcript(db, SESSION_ID, f"pending_{SESSION_ID}", "earlier copy")
+    db.commit()
+    db.close()
+
+    resp, _ = run_extract(model_json())
+    assert resp.status_code == 200, resp.text
+
+    db = db_session_factory()
+    [row] = db.query(ResponseDB).filter_by(assessment_id=SESSION_ID,
+                                           scenario_id="conversational_interview").all()
+    assert row.student_id == resp.json()["student_id"]
+    assert row.response_text == conversation.format_transcript(
+        [conversation.ConversationTurn(**t) for t in HISTORY], NAME)
     db.close()
