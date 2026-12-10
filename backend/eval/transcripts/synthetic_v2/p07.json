@@ -1,0 +1,62 @@
+{
+  "id": "p07",
+  "student_name": "Grace",
+  "source": "synthetic",
+  "persona": "Steady, dependable contributor who prefers clear roles; moderately communicative.",
+  "speaking_style": "Raw speech-to-text output: all lowercase, no punctuation, run-ons, and a word or two per answer misrecognized as a similar-sounding word.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 5,
+  "n_student_turns": 5,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Grace! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, and what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "yeah that sounds fine um so last semester in my environmental ethics class we had to do a group presentation on water rights and there were four of us and at the start we just kind of divvied up the sections so i took the research part about the local policy because i like having a specific list of tasks to finish but then one of the guys in the group stopped answering his messages and didn't pull his weight so it got a little stressful near the end but we managed to cover for him and get the slides finished on time"
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. That sounds like a stressful spot to be in right before a deadline.\n\nWhen you noticed he had stopped answering messages, what did you actually do? Did you reach out to him, or how did you handle that gap?"
+    },
+    {
+      "role": "student",
+      "content": "i messaged him twice on slack just to see if everything was okay because i didn't want to assume he was just being lazy and i asked if he needed any help with his sections but when he didn't reply after two days i realized he wasn't going to show up so i talked to the other two group members and we decided to just split his remaining slides among ourselves instead of waiting around because we knew we had to hit that sunday deadline to get a good grade on the project"
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. When you and the other two members decided to split his work, how did that conversation actually go? Did you guys have a specific plan for how to redistribute those slides, or did it just kind of happen as you went?"
+    },
+    {
+      "role": "student",
+      "content": "it was actually pretty straightforward because we were already all in the library together when we realized he was a ghost so we just pulled up the shared google doc and looked at what was left over and i offered to take the policy implications part since i was already reading up on that and then the others grabbed the graph section and the conclusion so it was really just about assigning names to the empty boxes so nobody had to guess what they were supposed to be doing and it made us all feel a lot more settled about finishing on time"
+    },
+    {
+      "role": "interviewer",
+      "content": "That sounds like a practical way to handle the crunch. \n\nWhen you were all there in the library together, was there any discussion about whether or not to reach out to the professor about him missing, or did you all just agree to move forward without him?"
+    },
+    {
+      "role": "student",
+      "content": "we kind of went back and forth on that for a second because i wanted to tell the professor so they knew what was happening but the others were worried it would look like we were just tattletaling and they thought it might make things complicated for our final grade so we eventually decided to just suck it up and finish the project ourselves since we felt like we had a handle on the material anyway and we didn't want the extra drama of dealing with an official inquiry while we were already under the gun to get the slides done"
+    },
+    {
+      "role": "interviewer",
+      "content": "Interesting. Thinking back to that moment when you were deciding whether or not to tell the professor, what was going through your mind regarding how that might change the group dynamic if he *did* suddenly show up?"
+    },
+    {
+      "role": "student",
+      "content": "i was mostly worried that if we reported him and then he popped back in at the last minute it would create this really awkward vibe where he would be defensive or angry about being called out and i just really hate that kind of conflict because it makes it impossible to focus on the content so i figured it was easier to just do the extra work ourselves rather than deal with him having a weird attitude or us feeling like we were policing the whole group dynamic instead of just focusing on the research i just wanted to make sure the work got done without any extra baggage attached to the final presentation"
+    },
+    {
+      "role": "interviewer",
+      "content": "I hear you—trying to avoid that extra emotional load when you're already focused on the finish line. \n\nSince you mentioned you prefer having a specific list of tasks to finish, I'm curious: when you're working in a group, what does your ideal way of staying in the loop with everyone look like? Do you prefer frequent quick check-ins, or are you more of a \"let's touch base only when we need to\" kind of person?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Grace, a university student, being interviewed by voice about how you work in teams. Persona: Steady, dependable contributor who prefers clear roles; moderately communicative. Speaking style: Raw speech-to-text output: all lowercase, no punctuation, run-ons, and a word or two per answer misrecognized as a similar-sounding word.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

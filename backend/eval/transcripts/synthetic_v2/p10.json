@@ -1,0 +1,86 @@
+{
+  "id": "p10",
+  "student_name": "Jake",
+  "source": "synthetic",
+  "persona": "Has barely worked in teams; mostly did solo projects and has little to say about teamwork.",
+  "speaking_style": "Vague and minimal: 'I don't really remember', 'it was normal I guess'; sometimes doesn't answer the question asked.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 8,
+  "n_student_turns": 8,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Jake! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, and what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "uh yeah i think there was that history project last semester i guess. it was just me and this other guy. i don't really remember his name but we had to write a paper on the industrial revolution. we mostly just did our own parts separately and then put them together at the end. it was normal i guess."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. When you were putting those parts together at the end, what did you actually do to make sure the paper flowed well or that the sections matched up?"
+    },
+    {
+      "role": "student",
+      "content": "i think i just checked the font size and made sure the citations were there. we mostly just copy-pasted our documents into one file. it seemed fine, i don't really remember reading through his part much. we just turned it in."
+    },
+    {
+      "role": "interviewer",
+      "content": "Okay, that makes sense. Thinking back to that project, what happened when you two were deciding who would cover which parts of the paper? How did that split get settled?"
+    },
+    {
+      "role": "student",
+      "content": "i think he just said he wanted to do the stuff about the factories and steam engines, so i just took the other half. i don't know, it just worked out that way. we didn't really talk about it much, it was just like, you take that part and i will take this part. i think we just sent a quick text or something."
+    },
+    {
+      "role": "interviewer",
+      "content": "Interesting. When you were working on your half of that paper, was there ever a moment where you felt like you weren't sure how to proceed, or maybe you hit a snag with the research? What did you do in that situation?"
+    },
+    {
+      "role": "student",
+      "content": "i don't know, i just looked at some websites. i guess i just found enough stuff to hit the word count. it wasn't really a snag or anything, just felt like writing a normal essay. i just kept typing until it was long enough."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. Let’s shift gears to a different experience—tell me about a time you worked on a team where things didn't go quite as smoothly, maybe where someone wasn't pulling their weight or there was a disagreement about how to handle a task. What happened?"
+    },
+    {
+      "role": "student",
+      "content": "i don't really know, i don't think i've had anything like that happen. usually when i have to work with other people it's just the same thing where we split it up and finish it. i can't really think of a time where it got messy or anything. most of my classes are just solo work anyway."
+    },
+    {
+      "role": "interviewer",
+      "content": "That’s fair, a lot of coursework is set up that way. \n\nSince you haven't run into a messy project, let's look at it from a different angle: imagine you're in a group project, and you realize a teammate has missed a deadline or the work they turned in is missing a big chunk of what you agreed on. What would you do in that moment?"
+    },
+    {
+      "role": "student",
+      "content": "i guess i would just email them and see what’s going on. or i’d probably just finish the rest of it myself if they didn't get back to me. i mean, i'd rather just get it over with than wait around, so i’d just do it. it’s not that big of a deal, i just want to finish the class."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense—you'd rather just move forward and get it done. \n\nIf you found yourself in a situation where the team was stuck and nobody was taking the lead on organizing the next steps, what would you typically do?"
+    },
+    {
+      "role": "student",
+      "content": "i don't know, i guess i'd just suggest we pick some dates to have it done by. usually people just want to get it finished anyway, so if i just say let's finish by thursday or something, they’ll probably just say okay. it’s not really leading, i just don't like waiting until the last minute."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. When you suggest those dates, how do you usually keep track of where everyone is at? Do you check in with them, or do you just wait until the deadline to see if the work shows up?"
+    },
+    {
+      "role": "student",
+      "content": "i just wait until the deadline. i don't really like bugging people about it. i figure if i have my part done, they'll probably get theirs done too. most of the time it just shows up in my inbox or on the drive right before it's due. it's worked out so far i guess."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. So you prefer to focus on your own lane and trust that things will land on time. \n\nWhat about when you're working on something and you feel like the pressure is really on—maybe a deadline is only a few hours away and things aren't quite coming together. How does your approach to the work change in those moments?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Jake, a university student, being interviewed by voice about how you work in teams. Persona: Has barely worked in teams; mostly did solo projects and has little to say about teamwork. Speaking style: Vague and minimal: 'I don't really remember', 'it was normal I guess'; sometimes doesn't answer the question asked.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

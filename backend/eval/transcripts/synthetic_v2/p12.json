@@ -1,0 +1,62 @@
+{
+  "id": "p12",
+  "student_name": "Liam",
+  "source": "synthetic",
+  "persona": "Dominates discussions and dismisses others' ideas, but describes himself as a great collaborator and doesn't notice the contradiction.",
+  "speaking_style": "Confident, fast, uses 'honestly' and 'obviously' a lot.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 5,
+  "n_student_turns": 5,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Liam! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "Honestly, I’d say the business strategy capstone I just wrapped up was a prime example of me really stepping up to lead the charge. Obviously, the group was a bit of a mixed bag in terms of talent, so I had to take the reins pretty early on just to keep us from spiraling into mediocrity. We were tasked with a market entry analysis for a tech startup, and honestly, the other guys were just throwing around these super surface-level ideas that wouldn't have held up for five seconds in front of a professor. So, I basically drafted the entire framework myself over a weekend because, let's be real, someone had to actually do the heavy lifting to ensure we got the top grade. I made sure to steer every meeting and shut down the side chatter so we stayed focused on my vision for the project. It was a massive success, obviously, because I made sure our final presentation was completely airtight, and the group really benefited from having someone like me there to organize their thoughts and fix all their inconsistencies. I’m a huge collaborator, I love bringing people together, but honestly, you just need someone with a clear sense of direction to make sure the team doesn't end up wasting time on bad concepts."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. Thanks for walking me through that. \n\nYou mentioned that you drafted the framework yourself over a weekend because the initial ideas weren't landing for you. Walk me through what that looked like when you brought that framework back to the group—what did you actually say to them, and how did they respond?"
+    },
+    {
+      "role": "student",
+      "content": "So when I brought it back on Monday, I honestly just cut straight to the chase because we were already behind schedule. I projected my document on the screen and told them look, I’ve already done the legwork here because the previous brainstorming was honestly just taking us nowhere fast. I showed them exactly how the market entry strategy needed to be structured and told them that from here on out we were following this blueprint exclusively. Obviously, there was some silence at first, which I took as them being impressed that someone actually took initiative for once. They didn't really have any notes because, let’s be honest, the framework was already perfect, so I just assigned them specific, smaller tasks to fill in the data points I needed. They were definitely relieved to have a clear path forward, even if one guy tried to bring up his original concept again, but I just reminded him that we didn't have time to workshop his niche theories when we had a grade to secure. It’s all about efficiency, and they definitely appreciated that I saved them from themselves."
+    },
+    {
+      "role": "interviewer",
+      "content": "Interesting. That sounds like a very direct approach to getting things on track. \n\nWhen that teammate tried to bring up his original concept, walk me through what you specifically said to him to move past it, and how he reacted in that moment?"
+    },
+    {
+      "role": "student",
+      "content": "Honestly, it was a total non-issue. I just looked at him and said listen, your idea is interesting in a vacuum but it’s just not scalable for this specific case study and it’s going to sink our presentation, so let’s move on to the actual data points that matter. I didn’t mean to be harsh, obviously, but you have to be firm when people are getting distracted by stuff that won’t get us an A. He kind of just trailed off and looked down at his notes, which was the right call because we really didn't have time to debate it. Honestly, I think he realized that I was just protecting the group’s GPA, so he actually ended up working quite hard on the financial appendix I gave him after that. He didn't say much else for the rest of the meeting, which honestly made things go so much smoother because we could finally focus on the actual, high-level strategy instead of rehashing ideas that weren't going anywhere. It’s obviously part of being a collaborator—sometimes you have to make the hard call and just cut the noise so the team can actually succeed."
+    },
+    {
+      "role": "interviewer",
+      "content": "I see. That sounds like a very focused way to handle a disagreement.\n\nMoving on to a different part of the experience—you mentioned giving that teammate the financial appendix to work on. Thinking about that project or others you've been on, what do you usually do when you notice a teammate is struggling to get their part done, or if they're just not contributing as much as you expected them to?"
+    },
+    {
+      "role": "student",
+      "content": "Honestly, if I see someone struggling or just lagging behind, I don’t just let the project suffer. I’m a huge advocate for direct communication, so I’ll usually just step in and reassign the work or give them a very clear, step-by-step checklist to follow. Obviously, I’m not going to let a teammate’s inability to grasp the material drag the whole group’s grade down. I’ll usually sit them down and say look, this clearly isn't your strong suit, so let’s pivot and have you handle something much more administrative, like formatting the slides or proofreading the references, so you’re still contributing but you aren't stuck on the critical analytical sections. Most of the time, they’re actually grateful because I’ve identified where they’re failing and I’ve taken the pressure off them. It’s obviously a sign of my strengths as a team player—I’m managing the workflow to ensure everyone’s tasks align with their actual capabilities. I make sure they understand that this is for the good of the project, and honestly, they usually just nod and get to work on the easier stuff. It’s all about resource allocation, really. I’m not there to be their tutor, I’m there to make sure we hit our milestones, and if that means I have to pull someone aside and re-delegate to keep the machine running smoothly, then that’s exactly what I’m going to do every single time."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. It sounds like you’re very focused on keeping the momentum going. \n\nI'm curious about the other side of that—the times when things don't go according to plan, or you're the one feeling under a lot of pressure. Can you tell me about a time when a project or a task didn't go as expected, and how you handled that moment?"
+    },
+    {
+      "role": "student",
+      "content": "Honestly, I handle pressure better than anyone I know, but there was this one time in my international finance course where the data set for our final model was completely corrupted the night before the deadline. It was a total nightmare, obviously, but while everyone else was freaking out and pacing around the library, I just shut it down and told them to stop panicking because it wasn't helping. I didn't let anyone dwell on the problem; I immediately pivoted us to a backup methodology I had kept in mind just in case, which honestly saved our skins. I took over the heavy lifting again because I knew if I left it to them, we would have been there until dawn spinning our wheels. I stayed up all night—I mean, truly grinding—rebuilding the variables from scratch, and I had the team just pull the secondary research so they felt involved, but honestly, it was my oversight that corrected the course. They were visibly shaking at one point, but I just kept the energy focused and firm, telling them exactly what to do every hour. We ended up turning it in just minutes before the portal closed, and obviously, it was a top-tier submission. Looking back, that was my best moment as a leader because I didn't just maintain, I accelerated when things were falling apart. I thrive in those high-stakes moments because I don't get distracted by the emotional baggage of the group, I just focus on the outcome. It's why I'm always the one people look to when the going gets tough, honestly, because I just have this natural ability to steer the ship while everyone else is still looking for the lifeboats."
+    },
+    {
+      "role": "interviewer",
+      "content": "That sounds like a high-pressure situation to navigate. When you were telling your teammates exactly what to do hour by hour that night, what did that communication actually look like? Did you just send out tasks, or were you checking in with them in a specific way to make sure they were actually getting those pieces done?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Liam, a university student, being interviewed by voice about how you work in teams. Persona: Dominates discussions and dismisses others' ideas, but describes himself as a great collaborator and doesn't notice the contradiction. Speaking style: Confident, fast, uses 'honestly' and 'obviously' a lot.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

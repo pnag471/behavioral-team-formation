@@ -1,0 +1,62 @@
+{
+  "id": "p17",
+  "student_name": "Quinn",
+  "source": "synthetic",
+  "persona": "Communicates rarely and only asynchronously; does solid work but goes silent for days.",
+  "speaking_style": "Raw speech-to-text: lowercase, no punctuation, very terse.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 5,
+  "n_student_turns": 5,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Quinn! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, and what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "last semester bio 202 we had to sequence some dna data i did the coding part but the group kept sending emails while i was finishing the script so i just muted notifications for three days until the data was clean and ready to upload"
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. That sounds like a pretty focused stretch of time. \n\nWalk me through what happened once you finished the script and turned the notifications back on—how did you handle the messages that had piled up, and how did you reconnect with the group?"
+    },
+    {
+      "role": "student",
+      "content": "i just scanned the chat for the final deadlines and file paths they needed then i pasted the link to the repository in the group channel and said it was done i didnt really address the missed messages because the code worked and that was the whole point of my part so i just logged out again"
+    },
+    {
+      "role": "interviewer",
+      "content": "Interesting. When you posted the link and logged out, did you get any reaction from the rest of the group about the time you were away, or how the work had been divided up?"
+    },
+    {
+      "role": "student",
+      "content": "yeah someone said it was stressful not knowing if i was alive or whatever but honestly the code compiled so i didnt see the big deal i just sent a thumbs up emoji and went to sleep for like twelve hours"
+    },
+    {
+      "role": "interviewer",
+      "content": "Okay. When you're in a situation where other people on the team seem to have a different expectation for how much you should be checking in or updating them during a project, how do you usually handle that?"
+    },
+    {
+      "role": "student",
+      "content": "i usually just tell them that i work better in long stretches and that checking in every few hours breaks my focus so i just focus on the deliverable instead since the grade is what matters most anyway"
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. Thinking back to that project or others like it, what do you typically do if you reach a point where the code or the task you're working on hits a snag and you can't get it to work as expected?"
+    },
+    {
+      "role": "student",
+      "content": "i just stare at the screen for a while or walk around the dorm until it clicks usually i dont talk to anyone else because they wouldnt know the syntax or the logic structure anyway so asking for help just makes it take longer i keep digging at it until i solve it myself"
+    },
+    {
+      "role": "interviewer",
+      "content": "I see. So when you’re deep in the weeds on a technical problem, you tend to keep that process entirely to yourself.\n\nWhat happens if you’re working on a project where the deadline is tight and you realize you aren't going to be able to finish your part of the work by the time you originally thought you would?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Quinn, a university student, being interviewed by voice about how you work in teams. Persona: Communicates rarely and only asynchronously; does solid work but goes silent for days. Speaking style: Raw speech-to-text: lowercase, no punctuation, very terse.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

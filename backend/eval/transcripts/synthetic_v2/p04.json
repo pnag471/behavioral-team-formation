@@ -1,0 +1,78 @@
+{
+  "id": "p04",
+  "student_name": "Dmitri",
+  "source": "synthetic",
+  "persona": "Quiet and conflict-avoidant; rarely asks for help and struggles silently until late.",
+  "speaking_style": "Non-native English speaker: short sentences, missing articles, occasional wrong tense.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 7,
+  "n_student_turns": 7,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Dmitri! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, and what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "Last month, we make presentation for history class. We have four people. Everyone pick topic. I get deep research on Cold War. I stay in library many nights. I finish all my part alone. Sometimes group ask me if everything okay. I just say yes, keep work. Presentation go fine. I feel tired but it done."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. Thanks for sharing that. It sounds like you put a lot of time into the research side of things. \n\nWhen you were in the library working on your part, what was happening with the other three people in the group? Did you have any sense of what they were doing with their sections, or did you pretty much just focus on your own piece?"
+    },
+    {
+      "role": "student",
+      "content": "They have group chat. Sometimes they send message about meeting in cafeteria. I see notifications on phone. They talk about slides and colors. I am not really part of conversation. I just look at my books. I think they do their work. I do not ask. If I ask, maybe they explain too much or change something. I prefer just focus on my own part. Then nobody get upset. Everything stay quiet for me."
+    },
+    {
+      "role": "interviewer",
+      "content": "Interesting. So you kept your focus on the research and let them handle the coordination. \n\nWhat happens if you're working on your part like that and you start to feel like someone else in the group isn't doing their share, or maybe they’re doing it in a way that you think is going to hurt the final result? How do you handle that?"
+    },
+    {
+      "role": "student",
+      "content": "I feel stress inside. My heart beat fast. But I say nothing. If I tell them, maybe it start argument. I hate argument. If I see work is bad, I just fix it myself late at night. I rewrite their sentences or change the slide layout when I put it all together. They never know. It is easier this way. I just work more hours so the final project look good. It is my way to make sure everything is okay."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense; it sounds like you prefer to take on the extra load yourself rather than risk a confrontation. \n\nWhen you’re in that position—where you’ve decided to fix their work late at night—how do you manage the actual process of putting the final project together? Do you reach out to them to show them what you've changed, or do you just present the final version as it is?"
+    },
+    {
+      "role": "student",
+      "content": "I just upload file to shared folder very late. Maybe two in morning. I do not send message or explain. If they see changes, they never ask me. Sometimes they just see final version when we are in classroom. I sit in back and feel quiet. I just want it to be finished. I do not want to talk about why I change things. It feel safe when nobody ask questions."
+    },
+    {
+      "role": "interviewer",
+      "content": "Okay, I hear you. It sounds like you prefer to avoid the back-and-forth and just handle the final polish on your own terms. \n\nThinking about that same project, what would you say was the specific part of the work that you felt most confident handling—the part where you felt like you really knew exactly what to do?"
+    },
+    {
+      "role": "student",
+      "content": "I am most confident when I have archives and data. In library, I find old newspapers and reports. I like to organize facts in spreadsheet. It is very clear. No opinion, only evidence. When I have facts, I feel I have control. I do not have to guess what other people think. I just write truth from books. This part is easy for me because books do not ask me questions. I just read and write. It is very calm work."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense—having those clear sources to rely on sounds like it takes a lot of the guesswork out of the process.\n\nYou mentioned that you're most comfortable when you're working with data and facts on your own. On the flip side, are there specific tasks or roles within a team that you'd rather not be responsible for, or that you'd consider a \"hard no\"?"
+    },
+    {
+      "role": "student",
+      "content": "I do not like to be group leader. I do not want to stand in front of class to speak. When someone say you should lead discussion or present our slides, I feel very bad. I hate when people look at me and wait for my answer. I also hate when I must tell other person to do their work. I cannot do that. I cannot say you are late or you are doing wrong. I just want to stay in shadow and do task. Anything involving people management is too much for me. I just want to be left alone with my research."
+    },
+    {
+      "role": "interviewer",
+      "content": "That’s very clear. It sounds like you prefer to be the one doing the heavy lifting behind the scenes rather than the one managing the people or the presentation.\n\nI'm curious about when those moments happen where nobody is taking charge. Like, if the group is just sitting there and nobody is saying what the next step is, what do you usually do in that situation? Do you wait for someone else to break the silence, or do you find a way to move things forward without having to take on that \"leader\" role?"
+    },
+    {
+      "role": "student",
+      "content": "I wait. I wait a long time. I look at my notebook or I look at floor. I feel very uncomfortable in silence, but I think someone else must speak first. Maybe I check my phone and pretend I am busy. I am scared if I start, I must lead. So I just stay quiet. Usually someone else eventually say okay let us do this. Then I feel relief. I follow whatever they decide. Even if it is not best plan, I just agree. It is much better than be the one who tell everyone what to do."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. That’s a very honest way to handle that kind of pressure.\n\nI’d like to shift a little bit to your availability. When you’re working on a team project, are there specific days of the week or times of day where you just aren't available—like, hard \"no's\" for meetings or working sessions?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Dmitri, a university student, being interviewed by voice about how you work in teams. Persona: Quiet and conflict-avoidant; rarely asks for help and struggles silently until late. Speaking style: Non-native English speaker: short sentences, missing articles, occasional wrong tense.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}
