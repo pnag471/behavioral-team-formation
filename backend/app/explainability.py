@@ -22,16 +22,24 @@ _ACCOUNT_MAP = {"low": 0.20, "developing": 0.60, "high": 0.90}
 _PLAN_MAP    = {"spontaneous": 0.20, "adaptive": 0.60, "planner": 0.90}
 
 
+_RADAR_AXES = [
+    ("communication_style", _COMM_MAP),
+    ("conflict_style", _CONFLICT_MAP),
+    ("leadership_style", _LEADER_MAP),
+    ("accountability", _ACCOUNT_MAP),
+    ("planning_style", _PLAN_MAP),
+]
+
+
 def _student_radar_values(student: Student) -> List[float]:
-    ws = student.work_rhythm_signature
-    cs = student.collaboration_signature
-    return [
-        _COMM_MAP.get(ws.communication_style, 0.5),
-        _CONFLICT_MAP.get(cs.conflict_style, 0.5),
-        _LEADER_MAP.get(cs.leadership_style, 0.5),
-        _ACCOUNT_MAP.get(cs.accountability, 0.5),
-        _PLAN_MAP.get(ws.planning_style, 0.5),
-    ]
+    """Unknown dimensions (no evidence) sit at the 0.5 midpoint rather than at the
+    scorer's display default, which would look like a measurement."""
+    return [0.5 if dim in student.under_determined_dims else mapping.get(team_evidence.student_label(student, dim), 0.5)
+            for dim, mapping in _RADAR_AXES]
+
+
+def _student_unknown_axes(student: Student) -> List[str]:
+    return [dim for dim, _ in _RADAR_AXES if dim in student.under_determined_dims]
 
 
 def _avg_radar(value_lists: List[List[float]]) -> List[float]:
@@ -126,18 +134,58 @@ def get_radar(team_id: str):
         if not team_db:
             raise HTTPException(status_code=404, detail=f"Team '{team_id}' not found.")
         
-        student_ids = [m["student_id"] for m in team_db.members]
-        db_students = db.query(StudentDB).filter(StudentDB.id.in_(student_ids)).all()
-        students = [_db_student_to_model(s) for s in db_students]    
-        
+        students = _team_students(db, team_db)
         per_member = [_student_radar_values(s) for s in students]
         avg = _avg_radar(per_member) if per_member else [0.5] * 5
 
         members_radar = [
-            MemberRadarData(student_id=s.id, name=s.name, values=vals)
+            MemberRadarData(student_id=s.id, name=s.name, values=vals, unknown_axes=_student_unknown_axes(s))
             for s, vals in zip(students, per_member)
         ]
 
         return RadarData(values=avg, members_radar=members_radar)
+    finally:
+        db.close()
+
+@router.get("/{team_id}/evidence")
+def get_team_evidence(team_id: str):
+    """Deterministic, model-free view of one team: the floor it satisfies (holds /
+    holds_vacuously / unknown / violated) and, per member, every scored trait
+    label with the accepted verbatim quotes behind it. These are the labels the
+    optimizer used; placement optimizes the whole team, so no quote is
+    presented as the reason a student was placed."""
+    from app.database import SessionLocal, TeamDB
+    db = SessionLocal()
+    try:
+        team_db = db.query(TeamDB).filter(TeamDB.id == team_id).first()
+        if not team_db:
+            raise HTTPException(status_code=404, detail=f"Team '{team_id}' not found.")
+        students = _team_students(db, team_db)
+        evidence = team_evidence.load_member_evidence(db, [s.id for s in students])
+        run = _latest_formation_run(db)
+        policy = run["floor_policy"] if run else "one_low_per_team"
+        return {
+            "team_id": team_db.id,
+            "generated_by": "deterministic_template",
+            "formation": None if run is None else {
+                "formation_run_id": run["id"], "formation_mode": run["formation_mode"],
+                "profile": run["profile"], "floor_policy": run["floor_policy"],
+            },
+            "floor": team_evidence.floor_status(students, policy),
+            "members": [
+                {
+                    "student_id": s.id,
+                    "name": s.name,
+                    "evidence_available": evidence[s.id]["evidence_available"],
+                    "session_id": evidence[s.id]["session_id"],
+                    "run_id": evidence[s.id]["run_id"],
+                    "traits": team_evidence.member_trait_evidence(s, evidence[s.id]),
+                }
+                for s in students
+            ],
+            "note": ("Quotes are the evidence behind each member's trait labels, which the deterministic "
+                     "scorer computed from them. The optimizer places students to optimize whole teams, "
+                     "so no single quote is the reason a student was placed."),
+        }
     finally:
         db.close()

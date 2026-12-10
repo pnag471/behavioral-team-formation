@@ -1,4 +1,5 @@
 import type {
+  TeamEvidence,
   AssessmentRequest,
   AssessmentResult,
   RadarData,
@@ -55,3 +56,6 @@ export const getTeamExplanation = (teamId: string): Promise<TeamExplanation> =>
 
 export const getTeamRadar = (teamId: string): Promise<RadarData> =>
   request(`/teams/${teamId}/radar`)
+
+export const getTeamEvidence = (teamId: string): Promise<TeamEvidence> =>
+  request(`/teams/${teamId}/evidence`)

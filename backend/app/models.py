@@ -896,6 +896,9 @@ class MemberRadarData(BaseModel):
     student_id: str
     name: str
     values: List[float]  # 5 values in [0,1]
+    # Axes (rubric dimension names) with no evidence: drawn at the 0.5 midpoint,
+    # not at the scorer's display default, and flagged so the UI can say so.
+    unknown_axes: List[str] = []
 
 
 class RadarData(BaseModel):
