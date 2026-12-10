@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p19",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p19-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "bf09efc3-556b-4343-8e96-898b27746f5a",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "531e878a5b07e74ff8973cebd63684fc9f4d38a72e79dbf09869ec91c2b49c44",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I tell them, okay, I can do the slide for the history of the company. It take me maybe two hours, I just copy information from website, and then I send it to her. After that, I mostly just show up to the meeting and listen.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I not want to fight about it because that take too much energy. If they want to do it that way, I just let them.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"If there is no Sarah, it is usually big problem. I sit there and I look at the screen and I wait for someone else to say something. If nobody say anything, I just go home.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"contradicting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I never be the one to start it, that is too much work for me.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"contradicting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I see the message on my phone right away, but I not reply. I wait until the next morning because if I answer too fast, he think I am ready to do work.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I see the message on my phone right away, but I not reply. I wait until the next morning because if I answer too fast, he think I am ready to do work.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I am good at being the person who does the boring work that nobody else wants to touch, as long as I do not have to think about the big picture or worry about how it all fits together.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    }\n  ],\n  \"primary_skills\": [\n    \"slide creation\",\n    \"formatting documents\",\n    \"data entry\"\n  ],\n  \"skill_depth\": \"beginner\",\n  \"skill_no_gos\": [\n    \"coordinating schedules\",\n    \"project management\",\n    \"public speaking\",\n    \"leading group meetings\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I see the message on my phone right away, but I not reply. I wait until the next morning because if I answer too fast, he think I am ready to do work.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I not want to fight about it because that take too much energy. If they want to do it that way, I just let them.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I see the message on my phone right away, but I not reply. I wait until the next morning because if I answer too fast, he think I am ready to do work.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I tell them, okay, I can do the slide for the history of the company. It take me maybe two hours, I just copy information from website, and then I send it to her. After that, I mostly just show up to the meeting and listen.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I am good at being the person who does the boring work that nobody else wants to touch, as long as I do not have to think about the big picture or worry about how it all fits together.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "contradicting",
+      "strength": "medium",
+      "quote": "I never be the one to start it, that is too much work for me.",
+      "decision": "excluded:contradicting"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "contradicting",
+      "strength": "strong",
+      "quote": "If there is no Sarah, it is usually big problem. I sit there and I look at the screen and I wait for someone else to say something. If nobody say anything, I just go home.",
+      "decision": "excluded:contradicting"
+    }
+  ]
+}

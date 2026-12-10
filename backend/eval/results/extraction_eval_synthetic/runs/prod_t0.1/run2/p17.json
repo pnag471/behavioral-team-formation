@@ -1,0 +1,54 @@
+{
+  "transcript_id": "p17",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p17-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "3ba933b4-bc66-42eb-a5a5-184d89f7f3a3",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "c191f2cd3df82c16ae578ba715d3d8dc660f068f1349ce5abb85be6b5daca2af",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"i just muted notifications for three days until the data was clean and ready to upload\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"async\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i didnt really address the missed messages because the code worked and that was the whole point of my part so i just logged out again\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i just stare at the screen for a while or walk around the dorm until it clicks usually i dont talk to anyone else because they wouldnt know the syntax or the logic structure anyway so asking for help just makes it take longer i keep digging at it until i solve it myself\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"i usually just tell them that i work better in long stretches and that checking in every few hours breaks my focus so i just focus on the deliverable instead since the grade is what matters most anyway\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"coding\",\n    \"dna data sequencing\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "communication_style",
+      "indicator": "async",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just muted notifications for three days until the data was clean and ready to upload",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i didnt really address the missed messages because the code worked and that was the whole point of my part so i just logged out again",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just stare at the screen for a while or walk around the dorm until it clicks usually i dont talk to anyone else because they wouldnt know the syntax or the logic structure anyway so asking for help just makes it take longer i keep digging at it until i solve it myself",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i usually just tell them that i work better in long stretches and that checking in every few hours breaks my focus so i just focus on the deliverable instead since the grade is what matters most anyway",
+      "decision": "accepted"
+    }
+  ]
+}

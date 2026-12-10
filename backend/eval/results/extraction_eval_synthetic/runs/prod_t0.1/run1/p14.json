@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p14",
+  "condition": "prod_t0.1",
+  "k": 1,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run1-p14-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "0b8f856d-88be-4358-926c-c6e843d35d20",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "26c9ae1c169dfb81d1dd027cf12874767cf308bebb94f2cd2483fb5bb9f510aa",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I’m honestly the person who takes the lead because I’m super big on accountability, you know? Like, I always make sure everything is polished and ready to go before the deadline hits.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I basically ended up having to redo half their sections at like three in the morning the day it was due because their work was just straight-up embarrassing.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I just figured it was better to handle it myself rather than deal with the back-and-forth of telling them how to fix their own stuff.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"If they aren't engaged, that's their problem, not mine, and I find it’s just faster to skip the drama and just do the work myself.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"If someone throws out something that sounds off, I’ll usually just tell them, look, that’s an interesting take, but let’s stick to the plan I already laid out because I’ve already done the research and we don't have time to pivot now.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I made sure to emphasize that I was the one who pulled the final strategy together.\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I wouldn't say I was stressed, though, I’m actually really good at working under pressure, which is why I didn't mind just grinding it out alone.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"composed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"data synthesis\",\n    \"slide deck creation\",\n    \"strategy development\",\n    \"formatting\",\n    \"presentation\"\n  ],\n  \"skill_depth\": \"advanced\",\n  \"skill_no_gos\": [\n    \"project management for disengaged team members\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I basically ended up having to redo half their sections at like three in the morning the day it was due because their work was just straight-up embarrassing.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "If someone throws out something that sounds off, I’ll usually just tell them, look, that’s an interesting take, but let’s stick to the plan I already laid out because I’ve already done the research and we don't have time to pivot now.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "If they aren't engaged, that's their problem, not mine, and I find it’s just faster to skip the drama and just do the work myself.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just figured it was better to handle it myself rather than deal with the back-and-forth of telling them how to fix their own stuff.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’m honestly the person who takes the lead because I’m super big on accountability, you know? Like, I always make sure everything is polished and ready to go before the deadline hits.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I made sure to emphasize that I was the one who pulled the final strategy together.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "composed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I wouldn't say I was stressed, though, I’m actually really good at working under pressure, which is why I didn't mind just grinding it out alone.",
+      "decision": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,428 @@
+{
+  "definitions": {
+    "E": "evidence items the model emitted (after JSON/schema parse)",
+    "V": "items that passed the adapter's verbatim grounding check = E - all rejected items (verbatim is the adapter's last rejection check; excluded items passed it)",
+    "span_verify_rate": "V / E",
+    "verbatim": "quote is a substring of the student's turns after normalize_text (casefold, curly->straight quotes, whitespace collapsed); no fuzzy matching"
+  },
+  "conditions": {
+    "prod_t0.1": {
+      "model": "gemini-3.1-flash-lite",
+      "temperature": 0.1,
+      "production_temperature": 0.1,
+      "K": 3,
+      "runs": [
+        {
+          "k": 1,
+          "E": 138,
+          "V": 135,
+          "span_verify_rate": 0.9782608695652174,
+          "reached_verbatim_check": 138,
+          "rate_among_items_reaching_check": 0.9782608695652174,
+          "accepted": 132,
+          "rejected": {
+            "unknown_dimension": 0,
+            "indicator_not_allowed": 0,
+            "unknown_strength": 0,
+            "unknown_polarity": 0,
+            "not_verbatim": 3
+          },
+          "excluded": {
+            "contradicting": 3,
+            "duplicate": 0,
+            "over_cap": 0
+          },
+          "endpoint_failures": [],
+          "parse_failures": [],
+          "phase2_vs_endpoint_decision_mismatches": [],
+          "not_verbatim_items": [
+            {
+              "transcript": "p05",
+              "quote": "I just think people are way more likely to be honest if you approach them with kindness instead of, like, a deadline reminder, you know? ... I actually offered to help him format the transcripts once he got them written, which, honestly, took me like three hours, but it felt good to help him catch up.",
+              "dimension": "cooperativeness"
+            },
+            {
+              "transcript": "p12",
+              "quote": "I just projected my document on the screen and told them look, I’ve already done the legwork here because the previous brainstorming was honestly just taking us nowhere fast.",
+              "dimension": "conflict_style"
+            },
+            {
+              "transcript": "p19",
+              "quote": "I just wait twelve hours, then I just type, yeah sounds good, let me know what you want me to do.",
+              "dimension": "help_seeking"
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "E": 143,
+          "V": 142,
+          "span_verify_rate": 0.993006993006993,
+          "reached_verbatim_check": 143,
+          "rate_among_items_reaching_check": 0.993006993006993,
+          "accepted": 139,
+          "rejected": {
+            "unknown_dimension": 0,
+            "indicator_not_allowed": 0,
+            "unknown_strength": 0,
+            "unknown_polarity": 0,
+            "not_verbatim": 1
+          },
+          "excluded": {
+            "contradicting": 2,
+            "duplicate": 0,
+            "over_cap": 1
+          },
+          "endpoint_failures": [],
+          "parse_failures": [],
+          "phase2_vs_endpoint_decision_mismatches": [],
+          "not_verbatim_items": [
+            {
+              "transcript": "p01",
+              "quote": "i checked in with everyone like every couple of days to make sure nobody felt overwhelmed or anything",
+              "dimension": "cooperativeness"
+            }
+          ]
+        },
+        {
+          "k": 3,
+          "E": 136,
+          "V": 135,
+          "span_verify_rate": 0.9926470588235294,
+          "reached_verbatim_check": 136,
+          "rate_among_items_reaching_check": 0.9926470588235294,
+          "accepted": 133,
+          "rejected": {
+            "unknown_dimension": 0,
+            "indicator_not_allowed": 0,
+            "unknown_strength": 0,
+            "unknown_polarity": 0,
+            "not_verbatim": 1
+          },
+          "excluded": {
+            "contradicting": 2,
+            "duplicate": 0,
+            "over_cap": 0
+          },
+          "endpoint_failures": [],
+          "parse_failures": [],
+          "phase2_vs_endpoint_decision_mismatches": [],
+          "not_verbatim_items": [
+            {
+              "transcript": "p12",
+              "quote": "I just projected my document on the screen and told them look, I’ve already done the legwork here because the previous brainstorming was honestly just taking us nowhere fast.",
+              "dimension": "conflict_style"
+            }
+          ]
+        }
+      ],
+      "rate_mean_over_runs": 0.9879716404652467,
+      "rate_min": 0.9782608695652174,
+      "rate_max": 0.993006993006993,
+      "pooled": {
+        "E": 417,
+        "V": 412,
+        "rate": 0.988009592326139
+      },
+      "per_transcript_E": {
+        "p01": [
+          7,
+          9,
+          7
+        ],
+        "p02": [
+          5,
+          5,
+          5
+        ],
+        "p03": [
+          9,
+          9,
+          7
+        ],
+        "p04": [
+          8,
+          8,
+          8
+        ],
+        "p05": [
+          8,
+          8,
+          7
+        ],
+        "p06": [
+          10,
+          10,
+          10
+        ],
+        "p07": [
+          5,
+          5,
+          5
+        ],
+        "p08": [
+          10,
+          10,
+          9
+        ],
+        "p09": [
+          8,
+          8,
+          8
+        ],
+        "p10": [
+          5,
+          5,
+          5
+        ],
+        "p11": [
+          7,
+          7,
+          7
+        ],
+        "p12": [
+          7,
+          7,
+          7
+        ],
+        "p13": [
+          7,
+          7,
+          7
+        ],
+        "p14": [
+          7,
+          7,
+          7
+        ],
+        "p15": [
+          6,
+          6,
+          6
+        ],
+        "p16": [
+          4,
+          5,
+          5
+        ],
+        "p17": [
+          4,
+          4,
+          4
+        ],
+        "p18": [
+          7,
+          7,
+          9
+        ],
+        "p19": [
+          7,
+          7,
+          6
+        ],
+        "p20": [
+          7,
+          9,
+          7
+        ]
+      },
+      "tiny_E_transcripts": [],
+      "transcripts_with_identical_raw_output_across_K": "3/20"
+    }
+  },
+  "transcripts": {
+    "T": 20,
+    "source": "synthetic",
+    "set": "synthetic_v2",
+    "stopped_at_student_turns": {
+      "p01": 4,
+      "p02": 5,
+      "p03": 6,
+      "p04": 7,
+      "p05": 8,
+      "p06": 4,
+      "p07": 5,
+      "p08": 6,
+      "p09": 7,
+      "p10": 8,
+      "p11": 4,
+      "p12": 5,
+      "p13": 6,
+      "p14": 7,
+      "p15": 8,
+      "p16": 4,
+      "p17": 5,
+      "p18": 6,
+      "p19": 7,
+      "p20": 8
+    },
+    "dir": "eval/transcripts/synthetic_v2",
+    "sha256": {
+      "p01": "eb64ab2a6feb540354544dd7bbeb034c3e919be6a0ce0e05cb41c61f50afef72",
+      "p02": "b93c628e40d47ff876c587216154734e5a1aa04529cfc675a665674b7a263fd0",
+      "p03": "0dcbb22f6bb0596daac6a940448c0edb702539d0b6b0003fd843310c3475dfb0",
+      "p04": "080899b1ba6f71d46bd1b69f3a37ce32dea2cede587595362c0053506fe85042",
+      "p05": "b1a94e2c3e1bdd9f709535ab2790aea9a443591139e381fad152984461a10a4e",
+      "p06": "fd98612893b790a13195abc763d0717342b7a8cb6d86fbeea13c7b24d0e925ac",
+      "p07": "4ffcb76ba539f2c6a95f4fa231f9534076a11b60c6ea153dc8a244c723529c29",
+      "p08": "c3a0880a446f62420b4925a856407f28c23134e991388b54fbfc389d847799ae",
+      "p09": "6275d9398c241673092e11af480781f3c8037c7970de9cc1d448500c5771e04e",
+      "p10": "7e78abf252794570eeda0654acc69161f29f3f94bd4d6a54e386de7be4d9c4c1",
+      "p11": "88db70750577ccf69fa10a7fde3b331c33a5b79bcb71b4e2fed1d5356b7ab139",
+      "p12": "de4c0feaad7444b44f811f309e9bd7b0c90f37aaa1e788f48438893e9b66a50e",
+      "p13": "ce89279009cc7767e9298e8a612d214316736f5dd7d8e2410f144b4f974b7df3",
+      "p14": "d7f8400ed466e467fd96ef8c82e067f74dcb9378f82bdfaa0235cb5e39b96212",
+      "p15": "f31e8e793375b782e8770111008170684a04dab79e7cb8885fb4451ca9e0e024",
+      "p16": "c8953c2a3d9f4cce096978be21397855783fda27a95ce096b470ccaf764a8068",
+      "p17": "0754a4167ec382a320d8c198a0c67427ac0174616bc5664f2b14de0e3f0569d7",
+      "p18": "3248accbcb5c5083694682aecd81a876e9bc01bfadf81835b3f335a9e3e95dd8",
+      "p19": "1cd8c077efe44de52184de748fa98e116d31b6f8b68718dadd711a0b1b7ed4b1",
+      "p20": "9d3d22e40344a04f53ba9a59d9cb46570dad3480995d54c3b020ee4b7ecda318"
+    },
+    "student_turns": {
+      "p01": 4,
+      "p02": 5,
+      "p03": 6,
+      "p04": 7,
+      "p05": 8,
+      "p06": 4,
+      "p07": 5,
+      "p08": 6,
+      "p09": 7,
+      "p10": 8,
+      "p11": 4,
+      "p12": 5,
+      "p13": 6,
+      "p14": 7,
+      "p15": 8,
+      "p16": 4,
+      "p17": 5,
+      "p18": 6,
+      "p19": 7,
+      "p20": 8
+    },
+    "completed_naturally": {
+      "p01": false,
+      "p02": false,
+      "p03": false,
+      "p04": false,
+      "p05": false,
+      "p06": false,
+      "p07": false,
+      "p08": false,
+      "p09": false,
+      "p10": false,
+      "p11": false,
+      "p12": false,
+      "p13": false,
+      "p14": false,
+      "p15": false,
+      "p16": false,
+      "p17": false,
+      "p18": false,
+      "p19": false,
+      "p20": false
+    },
+    "personas": {
+      "p01": {
+        "persona": "High initiative: sets up the plan and shared docs in week one and often ends up leading; reliable and supportive of teammates.",
+        "speaking_style": "Excited run-on sentences joined with 'and' and 'so', lots of 'like' and 'um', changes direction mid-sentence."
+      },
+      "p02": {
+        "persona": "Low accountability: often misses his own deadlines, tells the team late, and blames the workload or unclear instructions.",
+        "speaking_style": "Casual and vague: 'it was fine', 'stuff came up', 'I dunno'; gives few specifics unless pushed."
+      },
+      "p03": {
+        "persona": "Handles disagreement well: raises objections directly but calmly, proposes a compromise, and follows up after.",
+        "speaking_style": "Thinks aloud with self-corrections ('we had, no wait, it was the second project...') and restarted sentences."
+      },
+      "p04": {
+        "persona": "Quiet and conflict-avoidant; rarely asks for help and struggles silently until late.",
+        "speaking_style": "Non-native English speaker: short sentences, missing articles, occasional wrong tense."
+      },
+      "p05": {
+        "persona": "Very cooperative and helpful to teammates, but weak at planning her own part; often late to start.",
+        "speaking_style": "Rambling; drifts into off-topic tangents (her roommate, a TV show) before getting back to the question."
+      },
+      "p06": {
+        "persona": "Directive leader who assigns tasks; under deadline pressure becomes controlling and redoes others' work.",
+        "speaking_style": "Short punchy sentences, strong opinions, interrupts himself with asides."
+      },
+      "p07": {
+        "persona": "Steady, dependable contributor who prefers clear roles; moderately communicative.",
+        "speaking_style": "Raw speech-to-text output: all lowercase, no punctuation, run-ons, and a word or two per answer misrecognized as a similar-sounding word."
+      },
+      "p08": {
+        "persona": "Procrastinator who crams the night before but usually delivers; flexible about roles.",
+        "speaking_style": "Laid-back slang and contractions ('lowkey', 'kinda', 'gonna'); jokes around."
+      },
+      "p09": {
+        "persona": "Speaks up about problems and makes space for quieter teammates (high psychological-safety contribution); reflective.",
+        "speaking_style": "Hedges constantly: 'I guess', 'maybe', 'sort of', 'I don't know if that makes sense'."
+      },
+      "p10": {
+        "persona": "Has barely worked in teams; mostly did solo projects and has little to say about teamwork.",
+        "speaking_style": "Vague and minimal: 'I don't really remember', 'it was normal I guess'; sometimes doesn't answer the question asked."
+      },
+      "p11": {
+        "persona": "Gets anxious under deadline stress; asks for help early and over-prepares; very cooperative.",
+        "speaking_style": "Apologetic and nervous; trails off mid-thought and says 'sorry, what was the question again'."
+      },
+      "p12": {
+        "persona": "Dominates discussions and dismisses others' ideas, but describes himself as a great collaborator and doesn't notice the contradiction.",
+        "speaking_style": "Confident, fast, uses 'honestly' and 'obviously' a lot."
+      },
+      "p13": {
+        "persona": "Balanced, experienced team member across many projects; neither notably high nor low on anything.",
+        "speaking_style": "Long storytelling answers that mix details from two or three different projects in one go."
+      },
+      "p14": {
+        "persona": "Claims to be extremely reliable, but his stories reveal missed deadlines and blaming teammates.",
+        "speaking_style": "Casual and confident; contradicts himself without noticing."
+      },
+      "p15": {
+        "persona": "Natural mediator who calms conflicts and gets people to agree; cooperative.",
+        "speaking_style": "Calm, uses 'like' and 'you know' a lot, pauses with 'um'."
+      },
+      "p16": {
+        "persona": "Mostly talks about her part-time job and club sports team instead of class projects; average teamwork habits.",
+        "speaking_style": "Chatty and off-topic; answers a different question than the one asked about half the time."
+      },
+      "p17": {
+        "persona": "Communicates rarely and only asynchronously; does solid work but goes silent for days.",
+        "speaking_style": "Raw speech-to-text: lowercase, no punctuation, very terse."
+      },
+      "p18": {
+        "persona": "High initiative and takes on too much, then burns out near deadlines and gets short with people.",
+        "speaking_style": "Self-corrects a lot and restarts sentences; 'actually, no, let me back up'."
+      },
+      "p19": {
+        "persona": "Low accountability but honest about it: admits he often does the minimum and lets others carry.",
+        "speaking_style": "Non-native English speaker; simple grammar, candid tone."
+      },
+      "p20": {
+        "persona": "Talks about feelings and preferences rather than what she actually did; few concrete examples.",
+        "speaking_style": "Abstract and vague: 'I just feel like teamwork is about vibes', 'I like when everyone is respectful'."
+      }
+    }
+  },
+  "provenance": {
+    "git_commit": "2afb13bb1b27315cdf3a463979571e620902496b",
+    "git_branch": "feat/interview-path",
+    "pipeline_files_modified_vs_commit": "none",
+    "pipeline_file_sha256": {
+      "app/conversation.py": "df79135d44d7fa412c2fb652a7f12bdc28defd591ccce68128025df636a3a8a1",
+      "scoring/interview_adapter.py": "6233f8318bf05d8455df4ae09d07ce669365f3c9a9c0e069cd3cdb065c1908b5",
+      "../prompts/evidence_extraction.txt": "b8701ceb6a780e2378fb0c0ee5164be33af259fc670d4f7c8e4e497a231131aa",
+      "traits/rubric_v1.yaml": "ae2ad1c84ea79d165bb7cb25a050836de37be0ae9b6e35e1c7d73eae107b10ef",
+      "scoring/dimension_scorer.py": "02c94b9091891e18150efa4c73e16a6a7a0fbb07a1d866945217107fce834886"
+    },
+    "google_genai": "2.21.0",
+    "python": "3.12.10",
+    "commands": [
+      "python3 -m eval.span_verify generate --set synthetic_v2 --results extraction_eval_synthetic --db <scratch.db>",
+      "python3 -m eval.span_verify extract --set synthetic_v2 --results extraction_eval_synthetic --db <scratch.db> --condition prod_t0.1 --k 3",
+      "python3 -m eval.span_verify measure --set synthetic_v2 --results extraction_eval_synthetic"
+    ]
+  }
+}

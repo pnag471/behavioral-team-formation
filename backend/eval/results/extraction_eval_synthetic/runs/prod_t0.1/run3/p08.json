@@ -1,0 +1,94 @@
+{
+  "transcript_id": "p08",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p08-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "a3154879-1edc-480c-b3e4-a62a3b811831",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "10febc53f835d57a43cfde9df66329a312283a833a4226c562a477c42c77f995",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"Honestly, I’m way more of a go-with-the-flow kind of guy. People love to make these massive schedules with color-coded timelines and like, intermediate deadlines, but they always end up getting ignored anyway, right? It feels like a total waste of time to stress about a plan that's just gonna fall apart by week two.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I just try to keep it light so they know I'm not blowing it off, I just have my own weird process.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"mixed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I took the market analysis section since I had all the data saved on my laptop, and she handled the aesthetic stuff. I figure if I’m gonna be up anyway, I might as well just get it done right rather than wasting time trying to drag them back into the chat.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"I just hit him back with a voice note, told him I wasn't trying to ghost him, just that I work better when I’m deep in the flow state closer to the deadline. I basically promised him I’d have my part done by Thursday night so he wouldn't freak out.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"It’s just easier to steer the ship yourself when the rest of the crew is basically asleep at the wheel, so we just powered through and wrapped it up.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I ended up getting it to him by Wednesday, which was still way before the deadline, and he totally calmed down after that.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"Nah, I didn't even bother hitting them up again. Honestly, at that point, it felt like it would've taken more energy to chase them down than to just knock it out ourselves, you know?\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"It’s just easier to steer the ship yourself when the rest of the crew is basically asleep at the wheel, so we just powered through and wrapped it up.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"It was pretty chaotic, lowkey stressful, but we actually ended up getting an A minus because I guess we work better under that kind of pressure, you know?\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"composed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"market analysis\",\n    \"data management\",\n    \"presentation design\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up getting it to him by Wednesday, which was still way before the deadline, and he totally calmed down after that.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "communication_style",
+      "indicator": "mixed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just try to keep it light so they know I'm not blowing it off, I just have my own weird process.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just hit him back with a voice note, told him I wasn't trying to ghost him, just that I work better when I’m deep in the flow state closer to the deadline. I basically promised him I’d have my part done by Thursday night so he wouldn't freak out.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "It’s just easier to steer the ship yourself when the rest of the crew is basically asleep at the wheel, so we just powered through and wrapped it up.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I took the market analysis section since I had all the data saved on my laptop, and she handled the aesthetic stuff. I figure if I’m gonna be up anyway, I might as well just get it done right rather than wasting time trying to drag them back into the chat.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "Nah, I didn't even bother hitting them up again. Honestly, at that point, it felt like it would've taken more energy to chase them down than to just knock it out ourselves, you know?",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "It’s just easier to steer the ship yourself when the rest of the crew is basically asleep at the wheel, so we just powered through and wrapped it up.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "Honestly, I’m way more of a go-with-the-flow kind of guy. People love to make these massive schedules with color-coded timelines and like, intermediate deadlines, but they always end up getting ignored anyway, right? It feels like a total waste of time to stress about a plan that's just gonna fall apart by week two.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "composed",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "It was pretty chaotic, lowkey stressful, but we actually ended up getting an A minus because I guess we work better under that kind of pressure, you know?",
+      "decision": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p13",
+  "condition": "prod_t0.1",
+  "k": 1,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run1-p13-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "b91efa20-9814-41e4-95cc-dc69d82cb4a7",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "67a9d8dd516ff11f640fa811873e8b87b904155567df2770f30ed34cf318437d",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I just sort of gravitated toward keeping the momentum going, whether that meant tutoring someone on their writing or just keeping a shared document updated so everyone felt like they were on the same page and didn't get buried under their own tasks.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I didn't wait for him to admit he was stuck because sometimes people are embarrassed to say they don't know the next step. I just asked if he could walk me through his logic for the API calls\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.95\n    },\n    {\n      \"quote\": \"What I did was start a dedicated channel for the integration process so we could stop pinging everyone about every little detail, but then I made a habit of doing quick fifteen-minute check-ins.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"mixed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I didn't try to win an argument; I just asked if we could do a quick read-through of the intro alongside the final conclusion to see if the arguments actually flowed, and once he heard them back-to-back, he pointed out the inconsistency himself.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.95\n    },\n    {\n      \"quote\": \"I think my team members usually find it really relieving to have someone who is keeping track of the dependencies and the deadlines so that nobody feels blindsided by a conflict they didn't see coming.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.85\n    },\n    {\n      \"quote\": \"I’m at my best when I’m the person who takes the scattered ideas or the individual task lists and maps out how they actually weave together into a finished product.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"It’s not about being the loudest person in the room or the one who presents the final work—in fact, I’m often perfectly happy to let someone else handle the public presentation\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"process architecture\",\n    \"technical documentation\",\n    \"API integration coordination\",\n    \"project management\",\n    \"peer tutoring\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"public presentation\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I think my team members usually find it really relieving to have someone who is keeping track of the dependencies and the deadlines so that nobody feels blindsided by a conflict they didn't see coming.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "communication_style",
+      "indicator": "mixed",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "What I did was start a dedicated channel for the integration process so we could stop pinging everyone about every little detail, but then I made a habit of doing quick fifteen-minute check-ins.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I didn't try to win an argument; I just asked if we could do a quick read-through of the intro alongside the final conclusion to see if the arguments actually flowed, and once he heard them back-to-back, he pointed out the inconsistency himself.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I didn't wait for him to admit he was stuck because sometimes people are embarrassed to say they don't know the next step. I just asked if he could walk me through his logic for the API calls",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just sort of gravitated toward keeping the momentum going, whether that meant tutoring someone on their writing or just keeping a shared document updated so everyone felt like they were on the same page and didn't get buried under their own tasks.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’m at my best when I’m the person who takes the scattered ideas or the individual task lists and maps out how they actually weave together into a finished product.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "It’s not about being the loudest person in the room or the one who presents the final work—in fact, I’m often perfectly happy to let someone else handle the public presentation",
+      "decision": "accepted"
+    }
+  ]
+}

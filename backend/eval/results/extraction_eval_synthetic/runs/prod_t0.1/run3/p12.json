@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p12",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p12-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "9c83c217-ebac-45e2-babc-97b67257abe7",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "a6bd94497ac3a09a3370a7df5b9e923924a112c96477ac96177ff01ed068a773",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I basically drafted the entire framework myself over a weekend because, let's be real, someone had to actually do the heavy lifting to ensure we got the top grade.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I made sure to steer every meeting and shut down the side chatter so we stayed focused on my vision for the project.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I just projected my document on the screen and told them look, I’ve already done the legwork here because the previous brainstorming was honestly just taking us nowhere fast.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I just looked at him and said listen, your idea is interesting in a vacuum but it’s just not scalable for this specific case study and it’s going to sink our presentation, so let’s move on to the actual data points that matter.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I’ll usually sit them down and say look, this clearly isn't your strong suit, so let’s pivot and have you handle something much more administrative, like formatting the slides or proofreading the references\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I stayed up all night—I mean, truly grinding—rebuilding the variables from scratch, and I had the team just pull the secondary research so they felt involved, but honestly, it was my oversight that corrected the course.\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I thrive in those high-stakes moments because I don't get distracted by the emotional baggage of the group, I just focus on the outcome.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"composed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"business strategy\",\n    \"market entry analysis\",\n    \"international finance\",\n    \"data modeling\"\n  ],\n  \"skill_depth\": \"advanced\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just looked at him and said listen, your idea is interesting in a vacuum but it’s just not scalable for this specific case study and it’s going to sink our presentation, so let’s move on to the actual data points that matter.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I’ll usually sit them down and say look, this clearly isn't your strong suit, so let’s pivot and have you handle something much more administrative, like formatting the slides or proofreading the references",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I basically drafted the entire framework myself over a weekend because, let's be real, someone had to actually do the heavy lifting to ensure we got the top grade.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I made sure to steer every meeting and shut down the side chatter so we stayed focused on my vision for the project.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I stayed up all night—I mean, truly grinding—rebuilding the variables from scratch, and I had the team just pull the secondary research so they felt involved, but honestly, it was my oversight that corrected the course.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "composed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I thrive in those high-stakes moments because I don't get distracted by the emotional baggage of the group, I just focus on the outcome.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just projected my document on the screen and told them look, I’ve already done the legwork here because the previous brainstorming was honestly just taking us nowhere fast.",
+      "decision": "rejected:not_verbatim"
+    }
+  ]
+}

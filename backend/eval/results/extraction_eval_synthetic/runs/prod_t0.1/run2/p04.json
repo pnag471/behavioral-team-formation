@@ -1,0 +1,86 @@
+{
+  "transcript_id": "p04",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p04-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "77893e7c-f51c-4f57-920f-804c89efdfeb",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "fc84471555aa622a0130562081ac57af5b1e7bbce9986e5d20f79cf63b035eaa",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I finish all my part alone.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I am not really part of conversation. I just look at my books. I think they do their work. I do not ask.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"If I see work is bad, I just fix it myself late at night. I rewrite their sentences or change the slide layout when I put it all together. They never know.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I do not send message or explain. If they see changes, they never ask me.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"async\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I do not like to be group leader. I do not want to stand in front of class to speak.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I wait. I wait a long time. I look at my notebook or I look at floor. I feel very uncomfortable in silence, but I think someone else must speak first.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I feel stress inside. My heart beat fast. But I say nothing.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"withdraws\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I do not ask. If I ask, maybe they explain too much or change something. I prefer just focus on my own part.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"research\",\n    \"data organization\",\n    \"spreadsheet management\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"group leader\",\n    \"public speaking\",\n    \"people management\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "communication_style",
+      "indicator": "async",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I do not send message or explain. If they see changes, they never ask me.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "If I see work is bad, I just fix it myself late at night. I rewrite their sentences or change the slide layout when I put it all together. They never know.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I am not really part of conversation. I just look at my books. I think they do their work. I do not ask.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I finish all my part alone.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I do not ask. If I ask, maybe they explain too much or change something. I prefer just focus on my own part.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I do not like to be group leader. I do not want to stand in front of class to speak.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I wait. I wait a long time. I look at my notebook or I look at floor. I feel very uncomfortable in silence, but I think someone else must speak first.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "withdraws",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I feel stress inside. My heart beat fast. But I say nothing.",
+      "decision": "accepted"
+    }
+  ]
+}

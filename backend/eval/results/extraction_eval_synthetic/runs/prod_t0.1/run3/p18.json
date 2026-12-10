@@ -1,0 +1,94 @@
+{
+  "transcript_id": "p18",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p18-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "9c081dc5-951a-46b7-9e56-e582d951189d",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "d526c1b6957d8d6b72d2af6042a2f1183e46f4b8b517bd4ae9512e3984cae0ad",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I try to sound super organized at the beginning, like, I’ll pull up a spreadsheet and set up a shared timeline with clearly marked milestones for everyone.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I didn't necessarily say anything to them at the time, at least not at first. I think I just went into our shared doc and started editing everything myself.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I think I said something like, \\\"I've handled the heavy lifting since the current draft isn't hitting the rubric,\\\" which, yeah, looking back, that was probably really patronizing.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I, um, I think I kind of immediately volunteered to be the lead coordinator for the whole research phase.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I just kept pushing through the slides on my own, too, because by then, I’d already decided that it was easier to just do it all than to try to coordinate with them again.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I don't actually try to pull them back in, I just—I just assume they aren't going to do it, so I stop asking.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I just shut down the conversation and deal with the fallout later. It’s definitely not productive, and I know it probably makes me look like a nightmare to work with.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I just get so anxious about the final result that I stop seeing them as teammates and more like, I don't know, just people who are going to mess up my grade.\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I start sending these really short, pointed messages, like, are you going to have that finished by tonight because I need to start my part? And if they don't reply to that, I just stop communicating with them entirely. I go completely dark.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"withdraws\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"research\",\n    \"data analysis\",\n    \"formatting\",\n    \"citations\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just kept pushing through the slides on my own, too, because by then, I’d already decided that it was easier to just do it all than to try to coordinate with them again.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I think I said something like, \"I've handled the heavy lifting since the current draft isn't hitting the rubric,\" which, yeah, looking back, that was probably really patronizing.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I didn't necessarily say anything to them at the time, at least not at first. I think I just went into our shared doc and started editing everything myself.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just shut down the conversation and deal with the fallout later. It’s definitely not productive, and I know it probably makes me look like a nightmare to work with.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don't actually try to pull them back in, I just—I just assume they aren't going to do it, so I stop asking.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I, um, I think I kind of immediately volunteered to be the lead coordinator for the whole research phase.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I try to sound super organized at the beginning, like, I’ll pull up a spreadsheet and set up a shared timeline with clearly marked milestones for everyone.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just get so anxious about the final result that I stop seeing them as teammates and more like, I don't know, just people who are going to mess up my grade.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "withdraws",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I start sending these really short, pointed messages, like, are you going to have that finished by tonight because I need to start my part? And if they don't reply to that, I just stop communicating with them entirely. I go completely dark.",
+      "decision": "accepted"
+    }
+  ]
+}

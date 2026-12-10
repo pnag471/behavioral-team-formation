@@ -1,0 +1,92 @@
+{
+  "properties": {
+    "evidence": {
+      "items": {
+        "properties": {
+          "confidence": {
+            "type": "NUMBER"
+          },
+          "dimension": {
+            "enum": [
+              "planning_style",
+              "communication_style",
+              "execution_style",
+              "conflict_style",
+              "leadership_style",
+              "accountability",
+              "help_seeking",
+              "cooperativeness",
+              "safety_contribution",
+              "stress_response"
+            ],
+            "type": "STRING"
+          },
+          "indicator": {
+            "type": "STRING"
+          },
+          "polarity": {
+            "enum": [
+              "supporting",
+              "contradicting"
+            ],
+            "type": "STRING"
+          },
+          "quote": {
+            "type": "STRING"
+          },
+          "strength": {
+            "enum": [
+              "strong",
+              "medium",
+              "weak"
+            ],
+            "type": "STRING"
+          }
+        },
+        "required": [
+          "quote",
+          "dimension",
+          "indicator",
+          "polarity",
+          "strength",
+          "confidence"
+        ],
+        "type": "OBJECT"
+      },
+      "type": "ARRAY"
+    },
+    "primary_skills": {
+      "items": {
+        "type": "STRING"
+      },
+      "type": "ARRAY"
+    },
+    "skill_depth": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "type": "STRING"
+    },
+    "skill_no_gos": {
+      "items": {
+        "type": "STRING"
+      },
+      "type": "ARRAY"
+    },
+    "timezone_notes": {
+      "type": "STRING"
+    },
+    "unavailable_times": {
+      "items": {
+        "type": "STRING"
+      },
+      "type": "ARRAY"
+    }
+  },
+  "required": [
+    "evidence"
+  ],
+  "type": "OBJECT"
+}

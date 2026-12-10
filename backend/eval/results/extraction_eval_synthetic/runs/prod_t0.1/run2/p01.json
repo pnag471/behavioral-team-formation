@@ -1,0 +1,94 @@
+{
+  "transcript_id": "p01",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p01-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "0b9c0fc1-28ff-4038-aba6-c99db272318f",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "bce2b9dc137c15fb48263affff030cf1aefab950c748cc7623ff11c802f97607",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"i just went ahead and set up a shared google drive folder on like the first day and sent out an invite and i made a really detailed project outline so we could all see what needed to be done and when it was due\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"i just decided to send him a really friendly text like hey just wanted to see if you needed any help or if you were stuck on those charts because i had some extra time\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i just naturally ended up taking the lead\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"i finally just grabbed the whiteboard marker and started brainstorming categories and it was actually super helpful because it got people talking\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"we finished right on time\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i offered to like grab coffee and walk through the excel formulas with him\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i checked in with everyone like every couple of days to make sure nobody felt overwhelmed or anything\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i didn't want to like panic anyone else or make him feel singled out in the group chat so i decided to just keep it between the two of us for the moment\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i just get really anxious when we don't have a plan\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"reactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"data analysis\",\n    \"excel\",\n    \"project management\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "we finished right on time",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just decided to send him a really friendly text like hey just wanted to see if you needed any help or if you were stuck on those charts because i had some extra time",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i offered to like grab coffee and walk through the excel formulas with him",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i finally just grabbed the whiteboard marker and started brainstorming categories and it was actually super helpful because it got people talking",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i just naturally ended up taking the lead",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just went ahead and set up a shared google drive folder on like the first day and sent out an invite and i made a really detailed project outline so we could all see what needed to be done and when it was due",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i didn't want to like panic anyone else or make him feel singled out in the group chat so i decided to just keep it between the two of us for the moment",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "reactive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i just get really anxious when we don't have a plan",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i checked in with everyone like every couple of days to make sure nobody felt overwhelmed or anything",
+      "decision": "rejected:not_verbatim"
+    }
+  ]
+}

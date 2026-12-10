@@ -1,0 +1,62 @@
+{
+  "transcript_id": "p02",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p02-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "d503a098-3d1f-492b-b906-d154cb79d358",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "075106002cd1ac1e6038dfb0120904cf1ecb8e3088f68cc707d74a3eac8c3967",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"nobody really wrote anything down, we just sort of agreed on it and moved on.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i kept thinking i’d have time over the weekend, but then stuff came up and it just didn't happen.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"i told them the prompt was super vague and i wasn't totally sure what the professor wanted from my section anyway, so i had to wait to get clarification\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"reactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i feel like they ended up doing a bunch of extra work on the formatting to cover for me\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"every time i opened the sociology doc it just felt like too much, so i kept putting it off until there was no time left.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"withdraws\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"survey analysis\",\n    \"literature review\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i kept thinking i’d have time over the weekend, but then stuff came up and it just didn't happen.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i feel like they ended up doing a bunch of extra work on the formatting to cover for me",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "reactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i told them the prompt was super vague and i wasn't totally sure what the professor wanted from my section anyway, so i had to wait to get clarification",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "nobody really wrote anything down, we just sort of agreed on it and moved on.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "withdraws",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "every time i opened the sociology doc it just felt like too much, so i kept putting it off until there was no time left.",
+      "decision": "accepted"
+    }
+  ]
+}

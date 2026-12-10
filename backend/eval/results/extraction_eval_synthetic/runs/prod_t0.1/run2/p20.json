@@ -1,0 +1,94 @@
+{
+  "transcript_id": "p20",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p20-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "9cc2d9f5-93df-4bbe-87dc-3674091f716f",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "f1a7c44763b6e4db6fcbd0f0e38526b47d8050cbd5e242bc942d7a5b7bd498a7",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"it wasn't about dividing up specific tasks so much as just sitting together and letting the ideas manifest in a way that felt authentic to everyone.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don’t really change my behavior to be more rigid, because I think if you stay centered and trust the process, the friction just doesn't take root.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"It’s never really about whether the idea is technically right or wrong, but more about how we can gently pivot so that nobody feels shut down or misunderstood.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.85\n    },\n    {\n      \"quote\": \"I don't really believe in pointing fingers or analyzing mistakes, because that just keeps you stuck in a negative cycle.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I feel most confident when I’m holding the space for the collective vision to emerge, maybe by synthesizing everyone's feelings into a cohesive story or shaping the overall tone of what we’re presenting.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don't really believe in pointing fingers or analyzing mistakes, because that just keeps you stuck in a negative cycle. I’d much rather look back and think about how the experience contributed to our growth as a group. To me, responsibility is such a limiting concept\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.85\n    },\n    {\n      \"quote\": \"I try not to put any pressure on them, because I think feeling forced to speak can really kill the creative spirit. Instead, I just try to send out a really welcoming and open frequency\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.75\n    },\n    {\n      \"quote\": \"I spent a whole afternoon just crafting a narrative that felt soft and inviting, making sure that every single member of the team would see their own little piece of magic reflected in the final output.\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I usually just try to bring in a softer tone of voice and maybe suggest we take a grounding breath together before we dive back in.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"composed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"narrative synthesis\",\n    \"tone shaping\",\n    \"group facilitation\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"data organization\",\n    \"task division\",\n    \"performance accountability\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don't really believe in pointing fingers or analyzing mistakes, because that just keeps you stuck in a negative cycle. I’d much rather look back and think about how the experience contributed to our growth as a group. To me, responsibility is such a limiting concept",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don't really believe in pointing fingers or analyzing mistakes, because that just keeps you stuck in a negative cycle.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "It’s never really about whether the idea is technically right or wrong, but more about how we can gently pivot so that nobody feels shut down or misunderstood.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I try not to put any pressure on them, because I think feeling forced to speak can really kill the creative spirit. Instead, I just try to send out a really welcoming and open frequency",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I feel most confident when I’m holding the space for the collective vision to emerge, maybe by synthesizing everyone's feelings into a cohesive story or shaping the overall tone of what we’re presenting.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don’t really change my behavior to be more rigid, because I think if you stay centered and trust the process, the friction just doesn't take root.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "it wasn't about dividing up specific tasks so much as just sitting together and letting the ideas manifest in a way that felt authentic to everyone.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I spent a whole afternoon just crafting a narrative that felt soft and inviting, making sure that every single member of the team would see their own little piece of magic reflected in the final output.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "composed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I usually just try to bring in a softer tone of voice and maybe suggest we take a grounding breath together before we dive back in.",
+      "decision": "accepted"
+    }
+  ]
+}

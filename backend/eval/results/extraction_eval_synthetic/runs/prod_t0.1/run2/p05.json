@@ -1,0 +1,86 @@
+{
+  "transcript_id": "p05",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p05-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "f3c46a7b-489e-44c2-a487-9015acd69946",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "425bf07685a8a9ec9adc9c42413c83f4ae0d056ec89562c2f4d389d7adc28695",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I ended up staying up until like three in the morning the night before it was due to pull all the slides together. I’m super good at making things look pretty on Canva, like the fonts and the color schemes—that’s definitely my jam—but sometimes getting started on the actual writing part just slips my mind until, well, the very last second.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I really like when people send encouraging messages or post random memes in the group chat because it makes the whole thing feel less like a chore, you know? Like, my group chat for my biology lab is basically just us sharing funny TikToks about how much we hate the lab manual, but it keeps us connected.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"mixed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I ended up suggesting that we compromise and do, like, a split style where the \\\"past\\\" parts were black-and-white and the \\\"present\\\" garden parts were super vibrant. It was a lot of extra editing, and I honestly had no clue how to pull off that transition in the software, but it seemed to settle everyone down immediately.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I usually wait until the very last possible second to see if someone more organized steps up, but if the room stays quiet, I’ll end up blurting out a suggestion, usually something super basic like, hey, why don't we just split the chapters up? It’s not that I’m a natural leader or anything, I’m definitely more of a go-with-the-flow person\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I guess I tend to prioritize the team dynamic over my own schedule, which is probably why I’m constantly rushing at the last minute for my own stuff.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I actually offered to help him format the transcripts once he got them written, which, honestly, took me like three hours, but it felt good to help him catch up.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I tried to act like I was also struggling a bit—even though I wasn't really—just to take the pressure off him.\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I think I get a little overwhelmed if there’s a super strict schedule with, like, daily progress reports or spreadsheets because then I just start panicking about my own progress and get all defensive.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"reactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"visual design\",\n    \"Canva\",\n    \"video editing\",\n    \"Premiere Pro\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"master spreadsheet creation\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I guess I tend to prioritize the team dynamic over my own schedule, which is probably why I’m constantly rushing at the last minute for my own stuff.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "communication_style",
+      "indicator": "mixed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I really like when people send encouraging messages or post random memes in the group chat because it makes the whole thing feel less like a chore, you know? Like, my group chat for my biology lab is basically just us sharing funny TikToks about how much we hate the lab manual, but it keeps us connected.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up suggesting that we compromise and do, like, a split style where the \"past\" parts were black-and-white and the \"present\" garden parts were super vibrant. It was a lot of extra editing, and I honestly had no clue how to pull off that transition in the software, but it seemed to settle everyone down immediately.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I actually offered to help him format the transcripts once he got them written, which, honestly, took me like three hours, but it felt good to help him catch up.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I usually wait until the very last possible second to see if someone more organized steps up, but if the room stays quiet, I’ll end up blurting out a suggestion, usually something super basic like, hey, why don't we just split the chapters up? It’s not that I’m a natural leader or anything, I’m definitely more of a go-with-the-flow person",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up staying up until like three in the morning the night before it was due to pull all the slides together. I’m super good at making things look pretty on Canva, like the fonts and the color schemes—that’s definitely my jam—but sometimes getting started on the actual writing part just slips my mind until, well, the very last second.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I tried to act like I was also struggling a bit—even though I wasn't really—just to take the pressure off him.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "reactive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I think I get a little overwhelmed if there’s a super strict schedule with, like, daily progress reports or spreadsheets because then I just start panicking about my own progress and get all defensive.",
+      "decision": "accepted"
+    }
+  ]
+}

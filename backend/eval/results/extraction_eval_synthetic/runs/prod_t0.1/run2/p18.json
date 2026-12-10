@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p18",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p18-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "3f6bd781-ab50-46a3-abc5-1168f50f85f7",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "d526c1b6957d8d6b72d2af6042a2f1183e46f4b8b517bd4ae9512e3984cae0ad",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I try to sound super organized at the beginning, like, I’ll pull up a spreadsheet and set up a shared timeline with clearly marked milestones for everyone.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’ll say things like, oh, I’ve already done a bit of preliminary research, so why don't you guys take these specific, smaller sub-tasks?\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I think I said something like, \\\"I've handled the heavy lifting since the current draft isn't hitting the rubric,\\\" which, yeah, looking back, that was probably really patronizing.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don't actually try to pull them back in, I just—I just assume they aren't going to do it, so I stop asking.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I just stop communicating with them entirely. I go completely dark.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"withdraws\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I just felt like if I didn't take charge of the formatting and the citations, the grade would’ve tanked, so I guess I just took on everything\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I don't know, I guess I just feel like if I have to explain what needs to be done, it’s going to take longer than if I just sit down and finish it myself.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"research\",\n    \"data analysis\",\n    \"formatting\",\n    \"citations\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just felt like if I didn't take charge of the formatting and the citations, the grade would’ve tanked, so I guess I just took on everything",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I think I said something like, \"I've handled the heavy lifting since the current draft isn't hitting the rubric,\" which, yeah, looking back, that was probably really patronizing.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don't actually try to pull them back in, I just—I just assume they aren't going to do it, so I stop asking.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don't know, I guess I just feel like if I have to explain what needs to be done, it’s going to take longer than if I just sit down and finish it myself.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I’ll say things like, oh, I’ve already done a bit of preliminary research, so why don't you guys take these specific, smaller sub-tasks?",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I try to sound super organized at the beginning, like, I’ll pull up a spreadsheet and set up a shared timeline with clearly marked milestones for everyone.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "withdraws",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just stop communicating with them entirely. I go completely dark.",
+      "decision": "accepted"
+    }
+  ]
+}
