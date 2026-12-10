@@ -49,8 +49,13 @@ async def lifespan(app: FastAPI):
             if familiarity_seed_path.exists():
                 with open(familiarity_seed_path) as f:
                     edges = json.load(f)
+                # Only edges between students on this roster: a DB seeded with a
+                # different cohort (e.g. the demo DB) gets no dangling sample edges.
+                roster = {sid for (sid,) in db.query(StudentDB.id).all()}
                 for raw in edges:
                     edge = FamiliarityEdge(**raw)
+                    if edge.student_a_id not in roster or edge.student_b_id not in roster:
+                        continue
                     a, b = canonical_pair(edge.student_a_id, edge.student_b_id)
                     db.add(FamiliarityDB(
                         id=str(_uuid.uuid4()),

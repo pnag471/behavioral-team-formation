@@ -157,7 +157,12 @@ PERSONAS_V2 = [
      "Abstract and vague: 'I just feel like teamwork is about vibes', 'I like when everyone is respectful'.", 8),
 ]
 
-SETS = {"synthetic_v1": PERSONAS, "synthetic_v2": PERSONAS_V2}
+# synthetic_demo_v1: the same 20 v2 personas, but every interview runs to completion
+# (the interviewer's own close, or the MAX_INTERVIEW_HISTORY backstop). Used to seed
+# the demo cohort; separate from synthetic_v2 so the paper's v2 numbers are untouched.
+PERSONAS_DEMO = [p[:4] for p in PERSONAS_V2]
+
+SETS = {"synthetic_v1": PERSONAS, "synthetic_v2": PERSONAS_V2, "synthetic_demo_v1": PERSONAS_DEMO}
 
 
 def _configure(args) -> None:
