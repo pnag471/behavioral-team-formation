@@ -151,3 +151,6 @@ __pycache__/
 *.pyc
 
 .env
+
+# Local dev database (recreated and seeded on backend startup from sample_*.json)
+backend/behavioral_team_formation.db
