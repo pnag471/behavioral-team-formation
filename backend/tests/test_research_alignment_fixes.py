@@ -13,7 +13,6 @@ research_traceability_matrix.md rows 3/4/9 for the gaps these tests cover.
 """
 from __future__ import annotations
 
-import json
 from unittest.mock import MagicMock
 
 import pytest
@@ -282,67 +281,37 @@ def test_generate_teams_endpoint_balances_eleven_students(client):
 
 
 # ===========================================================================
-# 3. Norms-generation wiring in the live (Gemini) explanation path
+# 3. The explanation path never calls the model (it used to be GeminiExplainer)
 # ===========================================================================
-_FAKE_NORMS = [
-    {"category": "Communication", "norm": "Async-first status updates."},
-    {"category": "Conflict Resolution", "norm": "Name tensions in retros."},
-    {"category": "Decision Making", "norm": "Rotating decision-owner."},
-    {"category": "Planning", "norm": "Rolling two-week plan."},
-    {"category": "Accountability", "norm": "Twice-weekly check-ins."},
-]
-_FAKE_EXPLANATION = {
-    "strengths": ["Broad skill coverage across the team."],
-    "risks": ["Low scheduling overlap."],
-    "explanation": "This team pairs complementary skills with compatible working styles.",
-}
 
-
-def _fake_generate_content(*args, **kwargs):
-    prompt = kwargs.get("contents", "")
-    response = MagicMock()
-    if "working norms" in prompt:
-        response.text = json.dumps(_FAKE_NORMS)
-    else:
-        response.text = json.dumps(_FAKE_EXPLANATION)
-    return response
-
-
-def test_live_gemini_path_populates_team_norms(client, monkeypatch):
-    """Integration test for the fixed wiring: GET /teams/{id}/explanation on
-    the GEMINI_API_KEY-configured (live) path must return the 5 suggested
-    norms, not an empty list (recommended_changes.md #8). No real API
-    credentials or network calls are used — google.genai.Client is mocked."""
+def test_explanation_never_calls_the_model_even_with_a_key(client, monkeypatch):
+    """Replaces test_live_gemini_path_populates_team_norms. The team explanation
+    used to be written by GeminiExplainer when GEMINI_API_KEY was set. It is now a
+    deterministic template (app/team_evidence.py): the language model is used only
+    for evidence extraction. With a key configured and genai.Client mocked, the
+    route must not create or call a client, and the suggested norms (rule-based,
+    labelled as not used in placement) still cover all 5 categories."""
     import ai.gemini_explainer as ge_module
-    import app.explainability as expl_module
 
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
-
     fake_client = MagicMock()
-    fake_client.models.generate_content.side_effect = _fake_generate_content
-    monkeypatch.setattr(ge_module.genai, "Client", lambda **kw: fake_client)
-
-    live_explainer = ge_module.GeminiExplainer()
-    assert live_explainer._fallback is None, "should be on the live path, not the MockExplainer fallback"
-    monkeypatch.setattr(expl_module, "explainer", live_explainer)
+    created = []
+    monkeypatch.setattr(ge_module.genai, "Client", lambda **kw: created.append(kw) or fake_client)
 
     for i in range(4):
         _seed_student(f"ln{i}", f"Live Norms {i}")
     gen_resp = client.post("/teams/generate", json={"team_size": 4, "formation_mode": "behavioral"})
     assert gen_resp.status_code == 200
     team_id = gen_resp.json()["teams"][0]["id"]
-
-    # Persisted team_norms is [] at formation time (norms are generated
-    # on-demand) — this is the state that used to leak through unfixed.
     assert gen_resp.json()["teams"][0]["team_norms"] == []
 
-    expl_resp = client.get(f"/teams/{team_id}/explanation")
-    assert expl_resp.status_code == 200
-    body = expl_resp.json()
-    assert len(body["team_norms"]) == 5
+    first = client.get(f"/teams/{team_id}/explanation")
+    assert first.status_code == 200
+    body = first.json()
+    assert body["generated_by"] == "deterministic_template"
     assert {n["category"] for n in body["team_norms"]} == {
         "Communication", "Conflict Resolution", "Decision Making", "Planning", "Accountability",
     }
-    assert body["explanation"] == _FAKE_EXPLANATION["explanation"]
-    # Both the norms call and the explanation call went through the (mocked) live client.
-    assert fake_client.models.generate_content.call_count == 2
+    assert body["norms_note"].startswith("Suggestions only")
+    assert client.get(f"/teams/{team_id}/explanation").content == first.content
+    assert created == [] and fake_client.models.generate_content.call_count == 0

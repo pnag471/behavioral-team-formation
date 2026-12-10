@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Annotated, List, Literal, Optional, Dict
+from typing import Annotated, Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -882,6 +882,12 @@ class TeamExplanation(BaseModel):
     risks: List[str]
     explanation: str
     team_norms: List[TeamNorm]
+    # Deterministic-explanation fields (app/team_evidence.py). No model writes any
+    # of this response; `generated_by` says so explicitly.
+    generated_by: str = "deterministic_template"
+    floor: List[Dict[str, Any]] = Field(default_factory=list)
+    trait_mix: List[Dict[str, Any]] = Field(default_factory=list)
+    norms_note: str = ""
 
 
 # Radar chart model
