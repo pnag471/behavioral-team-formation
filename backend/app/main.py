@@ -89,7 +89,7 @@ app.add_middleware(
 )
 
 # Import routers after app is created to avoid circular imports
-from app import behavioral_analysis, matching, explainability, conversation, familiarity, preferences
+from app import behavioral_analysis, matching, explainability, conversation, familiarity, preferences, reproducibility
 
 app.include_router(behavioral_analysis.router)
 app.include_router(matching.router)
@@ -97,6 +97,7 @@ app.include_router(explainability.router)
 app.include_router(conversation.router)
 app.include_router(familiarity.router)
 app.include_router(preferences.router)
+app.include_router(reproducibility.router)
 
 
 # ---------------------------------------------------------------------------

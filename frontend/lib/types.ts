@@ -194,6 +194,32 @@ export interface TeamEvidence {
   note: string
 }
 
+// Model-off re-score (POST /teams/rescore)
+
+export interface RescoreResult {
+  model_calls: number
+  formation_run_id: string
+  profile: string
+  floor_policy: string
+  students_total: number
+  students_rescored: number
+  profiles_identical: number
+  teams_identical: boolean
+  stored_teams: string[][]
+  rescored_teams: string[][]
+  students: {
+    student_id: string
+    name: string
+    rescored: boolean
+    reason?: string
+    run_id?: string
+    profile_identical?: boolean
+    labels_identical?: boolean
+    label_differences?: Record<string, { stored: string; rescored: string }>
+  }[]
+  method: string
+}
+
 // Radar
 
 export interface MemberRadarData {

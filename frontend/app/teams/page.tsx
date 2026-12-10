@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import TeamMetricsPanel from '@/components/TeamMetricsPanel'
-import { getTeams } from '@/lib/api'
-import type { Team } from '@/lib/types'
+import { getTeams, rescoreTeams } from '@/lib/api'
+import type { RescoreResult, Team } from '@/lib/types'
 
 const TEAM_NAMES = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta', 'Eta', 'Theta']
 
@@ -44,6 +44,22 @@ export default function TeamsPage() {
   const [teams, setTeams] = useState<Team[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [rescore, setRescore] = useState<RescoreResult | null>(null)
+  const [rescoring, setRescoring] = useState(false)
+  const [rescoreError, setRescoreError] = useState('')
+
+  const runRescore = async () => {
+    setRescoring(true)
+    setRescoreError('')
+    try {
+      setRescore(await rescoreTeams())
+    } catch (e: unknown) {
+      setRescore(null)
+      setRescoreError(e instanceof Error ? e.message : 'Re-score failed.')
+    } finally {
+      setRescoring(false)
+    }
+  }
 
   useEffect(() => {
     getTeams()
@@ -59,7 +75,7 @@ export default function TeamsPage() {
           <h1 className="text-3xl font-bold text-slate-800 mb-1">Generated Teams</h1>
           <p className="text-slate-500 text-sm">
             {teams.length > 0
-              ? `${teams.length} teams formed via greedy compatibility optimization`
+              ? `${teams.length} teams formed by deterministic optimization over the scored profiles`
               : 'No teams generated yet'}
           </p>
         </div>
@@ -75,6 +91,60 @@ export default function TeamsPage() {
         <div className="mb-6 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 text-sm text-amber-700 flex items-center justify-between">
           {error}
           <Link href="/dashboard" className="font-semibold underline">Generate Teams</Link>
+        </div>
+      )}
+
+      {teams.length > 0 && (
+        <div className="mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="font-semibold text-slate-800 text-sm uppercase tracking-wide">Reproducibility check</h2>
+              <p className="text-xs text-slate-500 mt-1">
+                Re-scores every student from their stored evidence with the language model off, then re-runs
+                team formation with the stored settings.
+              </p>
+            </div>
+            <button
+              onClick={runRescore}
+              disabled={rescoring}
+              className="px-4 py-2 bg-[#1e3a8a] text-white rounded-lg text-sm font-semibold hover:bg-blue-900 transition-colors disabled:opacity-40 whitespace-nowrap"
+            >
+              {rescoring ? 'Re-scoring…' : 'Re-score with model off'}
+            </button>
+          </div>
+          {rescoreError && <p className="mt-3 text-sm text-red-700">{rescoreError}</p>}
+          {rescore && (
+            <div className="mt-4 flex flex-col gap-2 text-sm">
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                  Model calls: {rescore.model_calls}
+                </span>
+                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  rescore.profiles_identical === rescore.students_rescored
+                    ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+                  Profiles identical: {rescore.profiles_identical} / {rescore.students_rescored}
+                </span>
+                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                  rescore.teams_identical ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+                  Teams {rescore.teams_identical ? 'identical' : 'differ'}
+                </span>
+              </div>
+              {rescore.students_rescored < rescore.students_total && (
+                <p className="text-xs text-amber-700">
+                  {rescore.students_total - rescore.students_rescored} of {rescore.students_total} students have no
+                  stored extraction (sample profiles) and were not re-scored.
+                </p>
+              )}
+              {rescore.students.filter((s) => s.rescored && !(s.profile_identical && s.labels_identical)).map((s) => (
+                <p key={s.student_id} className="text-xs text-red-700">
+                  {s.name}: {Object.entries(s.label_differences ?? {})
+                    .map(([d, v]) => `${d.replace(/_/g, ' ')} ${v.stored} → ${v.rescored}`).join(', ') ||
+                    'stored profile differs from the re-scored one'}
+                </p>
+              ))}
+              <p className="text-xs text-slate-400">{rescore.method}</p>
+            </div>
+          )}
         </div>
       )}
 
