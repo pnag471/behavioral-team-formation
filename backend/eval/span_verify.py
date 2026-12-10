@@ -213,6 +213,20 @@ def _with_backoff(fn, label: str):
 # generate
 # ---------------------------------------------------------------------------
 
+def closed_by(history: list, complete: bool, max_history: int) -> str:
+    """How an interview transcript ended.
+
+    turn_cap           /turn's MAX_INTERVIEW_HISTORY backstop closed it: the request that
+                       completed it already carried >= max_history messages (history minus
+                       the closing interviewer line).
+    interviewer        the interviewer model closed it itself.
+    stopped_at_target  the harness stopped it at a fixed student-turn count (synthetic_v2).
+    """
+    if not complete:
+        return "stopped_at_target"
+    return "turn_cap" if len(history) - 1 >= max_history else "interviewer"
+
+
 def _sim_system(name: str, persona: str, style: str) -> str:
     return (
         f"You are role-playing {name}, a university student, being interviewed by voice about how you "
@@ -277,7 +291,8 @@ def generate(args) -> int:
                 "source": "synthetic",
                 "persona": persona,
                 "speaking_style": style,
-                "interview_completed_naturally": complete,
+                "interview_completed_naturally": closed_by(history, complete, conversation.MAX_INTERVIEW_HISTORY) == "interviewer",
+                "closed_by": closed_by(history, complete, conversation.MAX_INTERVIEW_HISTORY),
                 "stopped_at_student_turns": max_student_turns,
                 "n_student_turns": sum(1 for t in history if t["role"] == "student"),
                 "history": history,
@@ -289,7 +304,7 @@ def generate(args) -> int:
                 },
             }
             out.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
-            print(f"{pid}: {record['n_student_turns']} student turns, completed={complete}", flush=True)
+            print(f"{pid}: {record['n_student_turns']} student turns, closed_by={record['closed_by']}", flush=True)
 
     files = sorted(TRANSCRIPT_DIR.glob("p*.json"))
     manifest = {"set": SET_NAME, "transcripts": {f.stem: sha256_file(f) for f in files}}
