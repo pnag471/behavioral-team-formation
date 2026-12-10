@@ -4,6 +4,7 @@ Uses the production chain unchanged: parse_extraction -> evidence_to_signals -> 
 No LLM calls. Run from backend/:  python3 <this file>
 Writes eval/results/extraction_consistency.json
 """
+import argparse
 import json
 import sys
 from itertools import combinations
@@ -17,9 +18,17 @@ from app.models import ConversationTurn  # noqa: E402
 from scoring.dimension_scorer import get_rubric, score  # noqa: E402
 from scoring.interview_adapter import EvidenceItem, evidence_to_signals  # noqa: E402
 
-TDIR = BACKEND / "eval" / "transcripts" / "synthetic_v1"
-RUNS = BACKEND / "eval" / "results" / "span_verify_runs"
-OUT = BACKEND / "eval" / "results" / "extraction_consistency.json"
+_ap = argparse.ArgumentParser(description="Extraction consistency across K runs (offline).")
+_ap.add_argument("--set", default="synthetic_v1", help="transcript set under eval/transcripts/")
+_ap.add_argument("--results", default=None, help="results folder under eval/results/ (default: v1 layout)")
+_args = _ap.parse_args()
+TDIR = BACKEND / "eval" / "transcripts" / _args.set
+if _args.results:
+    RUNS = BACKEND / "eval" / "results" / _args.results / "runs"
+    OUT = BACKEND / "eval" / "results" / _args.results / "extraction_consistency.json"
+else:
+    RUNS = BACKEND / "eval" / "results" / "span_verify_runs"
+    OUT = BACKEND / "eval" / "results" / "extraction_consistency.json"
 
 rubric = get_rubric()
 dims = _scorable_dims(rubric)
@@ -32,6 +41,8 @@ def jaccard(sets):
 
 
 report = {
+    "source": "synthetic" if _args.set.startswith("synthetic") else _args.set,
+    "set": _args.set,
     "definitions": {
         "pair_stability": "per transcript, |pairs present in ALL K runs| / |pairs present in ANY run|, "
                           "pairs = distinct (dimension, indicator); pooled = sum of numerators / sum of denominators",

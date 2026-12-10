@@ -33,6 +33,12 @@ Usage:
   python3 -m eval.span_verify extract  --db /tmp/span_verify.db --condition prod_t0.1 --k 3
   python3 -m eval.span_verify extract  --db /tmp/span_verify.db --condition t0 --temperature 0 --k 3
   python3 -m eval.span_verify measure
+
+  synthetic_v2 (20 personas, interviews stopped at 4-8 student turns):
+  python3 -m eval.span_verify generate --set synthetic_v2 --results extraction_eval_synthetic --db /tmp/sv2.db
+  python3 -m eval.span_verify extract  --set synthetic_v2 --results extraction_eval_synthetic --db /tmp/sv2.db --condition prod_t0.1 --k 3
+  python3 -m eval.span_verify measure  --set synthetic_v2 --results extraction_eval_synthetic
+  python3 eval/consistency.py --set synthetic_v2 --results extraction_eval_synthetic
 """
 from __future__ import annotations
 
@@ -48,9 +54,11 @@ from collections import Counter
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
+# Defaults are the v1 layout; --set / --results repoint them (see _configure).
 TRANSCRIPT_DIR = BACKEND / "eval" / "transcripts" / "synthetic_v1"
 RUNS_DIR = BACKEND / "eval" / "results" / "span_verify_runs"
 RESULTS = BACKEND / "eval" / "results"
+SET_NAME = "synthetic_v1"
 
 SIM_MODEL = "gemini-3.1-flash-lite"
 SIM_TEMPERATURE = 1.0
@@ -89,6 +97,77 @@ PERSONAS = [
     ("p12", "Ife", "Experienced team member with many projects; balanced, reflective.",
      "Long storytelling answers that cover several projects and details in one go."),
 ]
+
+
+# synthetic_v2: 20 students with a deliberate spread of trait profiles, each interview
+# stopped after a fixed number of student turns (4-8), so several dimensions are never
+# discussed and the scorer's "unknown" (not enough information) path is exercised.
+# Fields: id, name, persona (behavior to role-play), speaking style, student turns.
+# The persona text describes behavior only; nothing tells the simulator to phrase
+# answers so they are easy to quote.
+PERSONAS_V2 = [
+    ("p01", "Aisha", "High initiative: sets up the plan and shared docs in week one and often ends up leading; "
+     "reliable and supportive of teammates.",
+     "Excited run-on sentences joined with 'and' and 'so', lots of 'like' and 'um', changes direction mid-sentence.", 4),
+    ("p02", "Ben", "Low accountability: often misses his own deadlines, tells the team late, and blames the "
+     "workload or unclear instructions.",
+     "Casual and vague: 'it was fine', 'stuff came up', 'I dunno'; gives few specifics unless pushed.", 5),
+    ("p03", "Carmen", "Handles disagreement well: raises objections directly but calmly, proposes a compromise, "
+     "and follows up after.",
+     "Thinks aloud with self-corrections ('we had, no wait, it was the second project...') and restarted sentences.", 6),
+    ("p04", "Dmitri", "Quiet and conflict-avoidant; rarely asks for help and struggles silently until late.",
+     "Non-native English speaker: short sentences, missing articles, occasional wrong tense.", 7),
+    ("p05", "Elena", "Very cooperative and helpful to teammates, but weak at planning her own part; often late "
+     "to start.",
+     "Rambling; drifts into off-topic tangents (her roommate, a TV show) before getting back to the question.", 8),
+    ("p06", "Faisal", "Directive leader who assigns tasks; under deadline pressure becomes controlling and "
+     "redoes others' work.",
+     "Short punchy sentences, strong opinions, interrupts himself with asides.", 4),
+    ("p07", "Grace", "Steady, dependable contributor who prefers clear roles; moderately communicative.",
+     "Raw speech-to-text output: all lowercase, no punctuation, run-ons, and a word or two per answer "
+     "misrecognized as a similar-sounding word.", 5),
+    ("p08", "Hiro", "Procrastinator who crams the night before but usually delivers; flexible about roles.",
+     "Laid-back slang and contractions ('lowkey', 'kinda', 'gonna'); jokes around.", 6),
+    ("p09", "Imani", "Speaks up about problems and makes space for quieter teammates (high psychological-safety "
+     "contribution); reflective.",
+     "Hedges constantly: 'I guess', 'maybe', 'sort of', 'I don't know if that makes sense'.", 7),
+    ("p10", "Jake", "Has barely worked in teams; mostly did solo projects and has little to say about teamwork.",
+     "Vague and minimal: 'I don't really remember', 'it was normal I guess'; sometimes doesn't answer the question asked.", 8),
+    ("p11", "Kavya", "Gets anxious under deadline stress; asks for help early and over-prepares; very cooperative.",
+     "Apologetic and nervous; trails off mid-thought and says 'sorry, what was the question again'.", 4),
+    ("p12", "Liam", "Dominates discussions and dismisses others' ideas, but describes himself as a great "
+     "collaborator and doesn't notice the contradiction.",
+     "Confident, fast, uses 'honestly' and 'obviously' a lot.", 5),
+    ("p13", "Mei", "Balanced, experienced team member across many projects; neither notably high nor low on anything.",
+     "Long storytelling answers that mix details from two or three different projects in one go.", 6),
+    ("p14", "Nate", "Claims to be extremely reliable, but his stories reveal missed deadlines and blaming teammates.",
+     "Casual and confident; contradicts himself without noticing.", 7),
+    ("p15", "Olu", "Natural mediator who calms conflicts and gets people to agree; cooperative.",
+     "Calm, uses 'like' and 'you know' a lot, pauses with 'um'.", 8),
+    ("p16", "Paula", "Mostly talks about her part-time job and club sports team instead of class projects; "
+     "average teamwork habits.",
+     "Chatty and off-topic; answers a different question than the one asked about half the time.", 4),
+    ("p17", "Quinn", "Communicates rarely and only asynchronously; does solid work but goes silent for days.",
+     "Raw speech-to-text: lowercase, no punctuation, very terse.", 5),
+    ("p18", "Rosa", "High initiative and takes on too much, then burns out near deadlines and gets short with people.",
+     "Self-corrects a lot and restarts sentences; 'actually, no, let me back up'.", 6),
+    ("p19", "Sanjay", "Low accountability but honest about it: admits he often does the minimum and lets others carry.",
+     "Non-native English speaker; simple grammar, candid tone.", 7),
+    ("p20", "Tess", "Talks about feelings and preferences rather than what she actually did; few concrete examples.",
+     "Abstract and vague: 'I just feel like teamwork is about vibes', 'I like when everyone is respectful'.", 8),
+]
+
+SETS = {"synthetic_v1": PERSONAS, "synthetic_v2": PERSONAS_V2}
+
+
+def _configure(args) -> None:
+    """Point the module paths at --set and --results."""
+    global TRANSCRIPT_DIR, RUNS_DIR, RESULTS, SET_NAME
+    SET_NAME = args.set
+    TRANSCRIPT_DIR = BACKEND / "eval" / "transcripts" / args.set
+    if args.results:
+        RESULTS = BACKEND / "eval" / "results" / args.results
+        RUNS_DIR = RESULTS / "runs"
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -149,10 +228,10 @@ def generate(args) -> int:
 
     TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
     client = conversation._get_gemini_client()
-    personas = PERSONAS[: args.t]
+    personas = [p if len(p) == 5 else (*p, None) for p in SETS[SET_NAME][: args.t]]
 
     with TestClient(app) as c:
-        for pid, name, persona, style in personas:
+        for pid, name, persona, style, max_student_turns in personas:
             out = TRANSCRIPT_DIR / f"{pid}.json"
             if out.exists():
                 print(f"{pid}: exists, skipping")
@@ -165,7 +244,10 @@ def generate(args) -> int:
             history = [{"role": "interviewer", "content": start.json()["message"]}]
             system = _sim_system(name, persona, style)
             complete = False
-            while not complete and len(history) < conversation.MAX_INTERVIEW_HISTORY + 2:
+            def _student_turns():
+                return sum(1 for t in history if t["role"] == "student")
+            while (not complete and len(history) < conversation.MAX_INTERVIEW_HISTORY + 2
+                   and (max_student_turns is None or _student_turns() < max_student_turns)):
                 convo = "".join(f"{'Interviewer' if t['role'] == 'interviewer' else name}: {t['content']}\n\n"
                                 for t in history)
                 sim = _with_backoff(lambda: client.models.generate_content(
@@ -191,6 +273,7 @@ def generate(args) -> int:
                 "persona": persona,
                 "speaking_style": style,
                 "interview_completed_naturally": complete,
+                "stopped_at_student_turns": max_student_turns,
                 "n_student_turns": sum(1 for t in history if t["role"] == "student"),
                 "history": history,
                 "generation": {
@@ -204,7 +287,7 @@ def generate(args) -> int:
             print(f"{pid}: {record['n_student_turns']} student turns, completed={complete}", flush=True)
 
     files = sorted(TRANSCRIPT_DIR.glob("p*.json"))
-    manifest = {"set": "synthetic_v1", "transcripts": {f.stem: sha256_file(f) for f in files}}
+    manifest = {"set": SET_NAME, "transcripts": {f.stem: sha256_file(f) for f in files}}
     (TRANSCRIPT_DIR / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"manifest: {len(files)} transcripts")
     return 0
@@ -406,6 +489,7 @@ def measure(args) -> int:
 
     report["transcripts"] = {
         "T": len(transcripts), "source": "synthetic", "set": manifest["set"],
+        "stopped_at_student_turns": {t["id"]: t.get("stopped_at_student_turns") for t in transcripts},
         "dir": str(TRANSCRIPT_DIR.relative_to(BACKEND)),
         "sha256": manifest["transcripts"],
         "student_turns": {t["id"]: t["n_student_turns"] for t in transcripts},
@@ -427,10 +511,10 @@ def measure(args) -> int:
         "google_genai": genai_version,
         "python": platform.python_version(),
         "commands": [
-            "python3 -m eval.span_verify generate --db <scratch.db>",
-            "python3 -m eval.span_verify extract --db <scratch.db> --condition prod_t0.1 --k 3",
-            "python3 -m eval.span_verify extract --db <scratch.db> --condition t0 --temperature 0 --k 3",
-            "python3 -m eval.span_verify measure",
+            f"python3 -m eval.span_verify generate --set {SET_NAME}{_res_flag(args)} --db <scratch.db>",
+            f"python3 -m eval.span_verify extract --set {SET_NAME}{_res_flag(args)} --db <scratch.db> "
+            "--condition prod_t0.1 --k 3",
+            f"python3 -m eval.span_verify measure --set {SET_NAME}{_res_flag(args)}",
         ],
     }
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -438,6 +522,10 @@ def measure(args) -> int:
     (RESULTS / "span_verify.md").write_text(render_md(report))
     print(summary(report))
     return 0
+
+
+def _res_flag(args) -> str:
+    return f" --results {args.results}" if args.results else ""
 
 
 def _pct(x):
@@ -499,16 +587,22 @@ def render_md(r: dict) -> str:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    g = sub.add_parser("generate")
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--set", default="synthetic_v1", choices=sorted(SETS),
+                        help="transcript set under eval/transcripts/ (default synthetic_v1)")
+    common.add_argument("--results", default=None,
+                        help="results folder under eval/results/ (default: the v1 layout)")
+    g = sub.add_parser("generate", parents=[common])
     g.add_argument("--db", required=True)
-    g.add_argument("--t", type=int, default=len(PERSONAS))
-    e = sub.add_parser("extract")
+    g.add_argument("--t", type=int, default=None, help="first T personas of the set (default: all)")
+    e = sub.add_parser("extract", parents=[common])
     e.add_argument("--db", required=True)
     e.add_argument("--condition", required=True)
     e.add_argument("--temperature", type=float, default=None, help="default: production EXTRACTION_TEMPERATURE")
     e.add_argument("--k", type=int, default=3)
-    sub.add_parser("measure")
+    sub.add_parser("measure", parents=[common])
     args = p.parse_args(argv)
+    _configure(args)
     return {"generate": generate, "extract": extract, "measure": measure}[args.cmd](args)
 
 
