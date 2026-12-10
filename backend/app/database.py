@@ -83,6 +83,24 @@ class TeamDB(Base):
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
 
+class FormationRunDB(Base):
+    """One POST /teams/generate call: the fully resolved request it ran with and
+    the partition it produced. The team view reads the floor policy and profile
+    from the latest run; the model-off re-score re-runs formation with exactly
+    this request and compares against `teams`."""
+    __tablename__ = "formation_runs"
+
+    id = Column(String, primary_key=True)
+    formation_mode = Column(String, nullable=False)
+    profile = Column(String, nullable=False)
+    floor_policy = Column(String, nullable=False)
+    request_json = Column(JSON, nullable=False)    # resolved TeamGenerationRequest.model_dump()
+    teams_json = Column(JSON, nullable=False)      # [{"team_id": ..., "student_ids": [...]}]
+    floor_ok = Column(String, nullable=False)      # "true" | "false"
+    floor_violations = Column(JSON, default=[])
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
 class TeamScoreDB(Base):
     __tablename__ = "team_scores"
 

@@ -4720,7 +4720,9 @@ def generate_teams(request: TeamGenerationRequest):
     # Post-formation floor check (informational — optimization may not eliminate all violations)
     floor_ok, floor_violations, under_determined_teams = _check_floor_violations(raw_groups, floor_policy)
 
-    # Persist teams
+    # Persist teams, and the run that produced them (resolved request + partition).
+    from app.database import FormationRunDB
+    import uuid as _uuid
     db = SessionLocal()
     try:
         db.query(TeamDB).delete()
@@ -4732,6 +4734,16 @@ def generate_teams(request: TeamGenerationRequest):
                 team_norms=[],
                 formation_mode=mode,
             ))
+        db.add(FormationRunDB(
+            id=str(_uuid.uuid4()),
+            formation_mode=mode,
+            profile=request.profile,
+            floor_policy=floor_policy,
+            request_json=request.model_dump(mode="json"),
+            teams_json=[{"team_id": t.id, "student_ids": [m.student_id for m in t.members]} for t in result],
+            floor_ok="true" if floor_ok else "false",
+            floor_violations=floor_violations,
+        ))
         db.commit()
     finally:
         db.close()
