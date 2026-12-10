@@ -34,12 +34,16 @@ export default function DashboardPage() {
   const [teamSize, setTeamSize] = useState(4)
   const [formationMode, setFormationMode] = useState<'behavioral' | 'skill' | 'random'>('behavioral')
   const [comparisonResults, setComparisonResults] = useState<Record<string, { avg_behavioral_compat: number; avg_skill_coverage: number; avg_confidence: number; avg_conflict_risk: number }>>({})
+  // Default is the paper's behavior-only configuration.
   const [weights, setWeights] = useState<Weights>({
     skill_coverage: 0,
-    behavioral_compat: 0,
+    behavioral_compat: 1,
     availability_overlap: 0,
     shared_interests: 0,
   })
+  const behaviorOnly =
+    formationMode === 'behavioral' &&
+    weights.skill_coverage === 0 && weights.availability_overlap === 0 && weights.shared_interests === 0
 
   useEffect(() => {
     getStudents()
@@ -56,7 +60,12 @@ export default function DashboardPage() {
     setError('')
     setGenerating(true)
     try {
-      const result = await generateTeams({ team_size: teamSize, weights: normalizeWeights(weights), formation_mode: formationMode })
+      const result = await generateTeams({
+        team_size: teamSize,
+        weights: normalizeWeights(weights),
+        formation_mode: formationMode,
+        profile: behaviorOnly ? 'behavior_only' : 'legacy',
+      })
 
       const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length
       setComparisonResults(prev => ({
@@ -168,8 +177,13 @@ export default function DashboardPage() {
         {/* Weight sliders */}
         <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <h2 className="font-semibold text-slate-800 mb-1 text-base">Matching Weights</h2>
-          <p className="text-xs text-slate-400 mb-5">
+          <p className="text-xs text-slate-400 mb-2">
             Adjust the importance of each factor. Weights are auto-normalized to sum to 100%.
+          </p>
+          <p className={`text-xs mb-5 rounded-lg px-3 py-2 ${behaviorOnly ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+            {behaviorOnly
+              ? 'Behavior-only (default): placement uses only the evidence-backed behavioral labels, under the accountability and cooperativeness floor. Skills, availability and interests are excluded entirely.'
+              : 'Weighted mode: skills are listed by the model and are not quote-verified, and interview profiles carry no availability or interests. Set those three to 0% for the evidence-only configuration.'}
           </p>
           <div className="flex flex-col gap-5">
             {WEIGHT_META.map(({ key, label, description }) => {

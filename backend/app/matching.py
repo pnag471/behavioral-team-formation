@@ -3945,6 +3945,23 @@ OPTIMIZATION_PROFILES: Dict[str, Dict[str, object]] = {
         ),
         "overrides": {"fairness": {"enabled": True, "acceptable_utility_floor": 0.6}},
     },
+    "behavior_only": {
+        "is_experimental": True,
+        "primary_metric": None,
+        "description": (
+            "EXPERIMENTAL (not validated against real student outcomes). The paper's configuration. Placement uses ONLY the deterministic, evidence-backed "
+            "behavioral labels: the objective is behavioral compatibility alone, under the "
+            "accountability/cooperativeness floor and the worst-team (maximin) pass. Skills, "
+            "availability and interests are hidden from the optimizer entirely (not just weighted "
+            "0), because skills are model-listed rather than quote-verified and interview profiles "
+            "carry no availability or interests. They remain descriptive profile metadata and are "
+            "still reported."
+        ),
+        "overrides": {"weights": {
+            "skill_coverage": 0.0, "behavioral_compat": 1.0,
+            "availability_overlap": 0.0, "shared_interests": 0.0,
+        }},
+    },
     "skill_priority": {
         "is_experimental": True,
         "primary_metric": "skill_coverage_min",
@@ -4471,6 +4488,30 @@ def _build_teams(
     return result
 
 
+# Under the behavior_only profile these fields must not influence placement at
+# all. A zero weight alone is not enough: _greedy_build seeds empty teams by
+# skill count, and validate_assignment rejects swaps that lower the worst
+# team's skill coverage. So the optimizer works on copies with these fields
+# emptied, and the result is mapped back to the original students.
+BEHAVIOR_ONLY_PROFILE = "behavior_only"
+_NON_BEHAVIORAL_FIELDS = {
+    "competence_signature": ("skills",),
+    "work_rhythm_signature": ("availability",),
+    "motivation_layer": ("interests", "learning_goals"),
+}
+
+
+def _behavior_only_view(students: List[Student]) -> List[Student]:
+    """Copies of `students` with skills, availability and interests emptied."""
+    return [
+        s.model_copy(update={
+            sig: getattr(s, sig).model_copy(update={f: [] for f in fields})
+            for sig, fields in _NON_BEHAVIORAL_FIELDS.items()
+        })
+        for s in students
+    ]
+
+
 def form_teams(
     students: List[Student],
     request: TeamGenerationRequest,
@@ -4482,15 +4523,21 @@ def form_teams(
     weights = _normalize_weights(request.weights)
     floor_policy = request.floor_policy
     students = sorted(students, key=lambda s: s.id)
+    behavior_only = request.profile == BEHAVIOR_ONLY_PROFILE
+    optimizer_input = _behavior_only_view(students) if behavior_only else students
 
-    groups = _greedy_build(students, request.team_size, weights)
+    groups = _greedy_build(optimizer_input, request.team_size, weights)
     groups = _two_opt_improve(groups, weights, floor_policy=floor_policy)
     groups = _maximin_improve(groups, weights=weights, floor_policy=floor_policy)
-    return _run_optional_passes(
+    groups, trace = _run_optional_passes(
         groups, request, weights, floor_policy,
         familiarity_edges, preference_entries,
         primary_metric=OPTIMIZATION_PROFILES[request.profile]["primary_metric"],
     )
+    if behavior_only:
+        by_id = {s.id: s for s in students}
+        groups = [[by_id[s.id] for s in g] for g in groups]
+    return groups, trace
 
 
 # ---------------------------------------------------------------------------

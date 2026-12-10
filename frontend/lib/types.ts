@@ -116,6 +116,9 @@ export interface Team {
 export interface TeamGenerationRequest {
   team_size: number
   formation_mode: 'behavioral' | 'skill' | 'random'
+  // 'behavior_only' (the paper's configuration) hides skills, availability and
+  // interests from placement entirely; 'legacy' uses the weighted objective.
+  profile?: 'behavior_only' | 'legacy'
   weights: {
     skill_coverage: number
     behavioral_compat: number
