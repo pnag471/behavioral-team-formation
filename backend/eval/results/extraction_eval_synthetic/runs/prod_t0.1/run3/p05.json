@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p05",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p05-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "41e03915-c6cc-4812-aa48-aedef0969c51",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "425bf07685a8a9ec9adc9c42413c83f4ae0d056ec89562c2f4d389d7adc28695",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I ended up staying up until like three in the morning the night before it was due to pull all the slides together.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don't think I flat-out admitted I hadn’t started the bulk of the writing until then, because I didn't want them to stress out even more!\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I really enjoy just kind of doing my own thing in my own bubble until I feel ready to share, as long as I know everyone else is there if I hit a snag.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"I actually offered to help him format the transcripts once he got them written, which, honestly, took me like three hours, but it felt good to help him catch up.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I ended up suggesting that we compromise and do, like, a split style where the \\\"past\\\" parts were black-and-white and the \\\"present\\\" garden parts were super vibrant.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I usually wait until the very last possible second to see if someone more organized steps up, but if the room stays quiet, I’ll end up blurting out a suggestion\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I’m surprisingly good at visual design, like I said with the Canva stuff, but also just finding that \\\"vibe\\\" that ties everyone’s different pieces together\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"iterative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    }\n  ],\n  \"primary_skills\": [\n    \"visual design\",\n    \"Canva\",\n    \"video editing\",\n    \"morale boosting\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"master spreadsheet management\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I don't think I flat-out admitted I hadn’t started the bulk of the writing until then, because I didn't want them to stress out even more!",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up suggesting that we compromise and do, like, a split style where the \"past\" parts were black-and-white and the \"present\" garden parts were super vibrant.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I actually offered to help him format the transcripts once he got them written, which, honestly, took me like three hours, but it felt good to help him catch up.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "iterative",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’m surprisingly good at visual design, like I said with the Canva stuff, but also just finding that \"vibe\" that ties everyone’s different pieces together",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I really enjoy just kind of doing my own thing in my own bubble until I feel ready to share, as long as I know everyone else is there if I hit a snag.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I usually wait until the very last possible second to see if someone more organized steps up, but if the room stays quiet, I’ll end up blurting out a suggestion",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up staying up until like three in the morning the night before it was due to pull all the slides together.",
+      "decision": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "transcript_id": "p07",
+  "condition": "prod_t0.1",
+  "k": 1,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run1-p07-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "1717d24e-cb19-43a1-9bc9-018c4e0916cb",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "08b8357c0232e79af266a35f5fc68620f55c913a5dfc29509f5ac62d986081a6",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"i took the research part about the local policy because i like having a specific list of tasks to finish\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i messaged him twice on slack just to see if everything was okay because i didn't want to assume he was just being lazy and i asked if he needed any help with his sections\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i just really hate that kind of conflict because it makes it impossible to focus on the content so i figured it was easier to just do the extra work ourselves rather than deal with him having a weird attitude\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.95\n    },\n    {\n      \"quote\": \"we managed to cover for him and get the slides finished on time\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i offered to take the policy implications part since i was already reading up on that and then the others grabbed the graph section and the conclusion so it was really just about assigning names to the empty boxes\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"research\",\n    \"policy analysis\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "we managed to cover for him and get the slides finished on time",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just really hate that kind of conflict because it makes it impossible to focus on the content so i figured it was easier to just do the extra work ourselves rather than deal with him having a weird attitude",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i offered to take the policy implications part since i was already reading up on that and then the others grabbed the graph section and the conclusion so it was really just about assigning names to the empty boxes",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i messaged him twice on slack just to see if everything was okay because i didn't want to assume he was just being lazy and i asked if he needed any help with his sections",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i took the research part about the local policy because i like having a specific list of tasks to finish",
+      "decision": "accepted"
+    }
+  ]
+}

@@ -150,3 +150,9 @@ node_modules/
 __pycache__/
 *.pyc
 
+.env
+
+# Local dev database (recreated and seeded on backend startup from sample_*.json)
+backend/behavioral_team_formation.db
+# Demo database built by backend/scripts/seed_demo.py
+backend/demo*.db

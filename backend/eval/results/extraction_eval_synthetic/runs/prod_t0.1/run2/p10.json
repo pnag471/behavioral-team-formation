@@ -1,0 +1,62 @@
+{
+  "transcript_id": "p10",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p10-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "598862b9-09ed-473e-8006-b2364f7f8b2b",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "d1bf7c3bb1b5cdb55d47004f72fc6f328a7b8896625fbc5884facb704d866cf3",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"we mostly just did our own parts separately and then put them together at the end.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i guess i would just email them and see what’s going on. or i’d probably just finish the rest of it myself if they didn't get back to me.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"weak\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"i just wait until the deadline. i don't really like bugging people about it.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"i guess i'd just suggest we pick some dates to have it done by.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"weak\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"i just wait until the deadline. i don't really like bugging people about it. i figure if i have my part done, they'll probably get theirs done too.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"writing\"\n  ],\n  \"skill_depth\": \"beginner\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i just wait until the deadline. i don't really like bugging people about it. i figure if i have my part done, they'll probably get theirs done too.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "weak",
+      "quote": "i guess i would just email them and see what’s going on. or i’d probably just finish the rest of it myself if they didn't get back to me.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i just wait until the deadline. i don't really like bugging people about it.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "we mostly just did our own parts separately and then put them together at the end.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "supporting",
+      "strength": "weak",
+      "quote": "i guess i'd just suggest we pick some dates to have it done by.",
+      "decision": "accepted"
+    }
+  ]
+}

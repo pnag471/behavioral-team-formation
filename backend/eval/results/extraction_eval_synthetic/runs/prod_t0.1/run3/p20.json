@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p20",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p20-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "e8267b0a-ab61-4404-8b15-e8f8fd062129",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "f1a7c44763b6e4db6fcbd0f0e38526b47d8050cbd5e242bc942d7a5b7bd498a7",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"it wasn't about dividing up specific tasks so much as just sitting together and letting the ideas manifest in a way that felt authentic to everyone.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don’t really change my behavior to be more rigid, because I think if you stay centered and trust the process, the friction just doesn't take root.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"spontaneous\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"It’s never really about whether the idea is technically right or wrong, but more about how we can gently pivot so that nobody feels shut down or misunderstood.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don’t really believe in pointing fingers or analyzing mistakes, because that just keeps you stuck in a negative cycle.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I just try to send out a really welcoming and open frequency, maybe by making sure I’m making soft eye contact or giving them a warm smile whenever we’re together.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"I honestly feel like looking for who is responsible is such a heavy, draining way to process an experience. When things don't align with what we initially envisioned, I prefer to see it as just part of the collective journey rather than a reflection of anyone’s specific actions.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I spent a whole afternoon just crafting a narrative that felt soft and inviting, making sure that every single member of the team would see their own little piece of magic reflected in the final output.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"contradicting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.7\n    }\n  ],\n  \"primary_skills\": [\n    \"narrative synthesis\",\n    \"group facilitation\",\n    \"tone setting\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"task division\",\n    \"data organization\",\n    \"accountability tracking\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I honestly feel like looking for who is responsible is such a heavy, draining way to process an experience. When things don't align with what we initially envisioned, I prefer to see it as just part of the collective journey rather than a reflection of anyone’s specific actions.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don’t really believe in pointing fingers or analyzing mistakes, because that just keeps you stuck in a negative cycle.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "It’s never really about whether the idea is technically right or wrong, but more about how we can gently pivot so that nobody feels shut down or misunderstood.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just try to send out a really welcoming and open frequency, maybe by making sure I’m making soft eye contact or giving them a warm smile whenever we’re together.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don’t really change my behavior to be more rigid, because I think if you stay centered and trust the process, the friction just doesn't take root.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "spontaneous",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "it wasn't about dividing up specific tasks so much as just sitting together and letting the ideas manifest in a way that felt authentic to everyone.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "contradicting",
+      "strength": "strong",
+      "quote": "I spent a whole afternoon just crafting a narrative that felt soft and inviting, making sure that every single member of the team would see their own little piece of magic reflected in the final output.",
+      "decision": "excluded:contradicting"
+    }
+  ]
+}

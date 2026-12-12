@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p01",
+  "condition": "prod_t0.1",
+  "k": 1,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run1-p01-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "dcb89696-f82d-41cd-91e7-000d9b6fd6f8",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "bce2b9dc137c15fb48263affff030cf1aefab950c748cc7623ff11c802f97607",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"i just went ahead and set up a shared google drive folder on like the first day and sent out an invite and i made a really detailed project outline so we could all see what needed to be done and when it was due\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"i just decided to send him a really friendly text like hey just wanted to see if you needed any help or if you were stuck on those charts because i had some extra time\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i just naturally ended up taking the lead but i really tried to be super supportive and checked in with everyone like every couple of days\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i decided to just keep it between the two of us for the moment and i figured as long as we were gonna finish it before the deadline anyway there wasn't really a huge need to stress the rest of the group\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"i definitely default to taking charge because i can't really handle the awkwardness of not having a clear direction so i just put myself out there\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"we finished right on time so it really just worked out in the end!\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"i really tried to be super supportive and checked in with everyone like every couple of days to make sure nobody felt overwhelmed\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"data analysis\",\n    \"excel\",\n    \"project management\",\n    \"research\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "we finished right on time so it really just worked out in the end!",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i decided to just keep it between the two of us for the moment and i figured as long as we were gonna finish it before the deadline anyway there wasn't really a huge need to stress the rest of the group",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i really tried to be super supportive and checked in with everyone like every couple of days to make sure nobody felt overwhelmed",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just decided to send him a really friendly text like hey just wanted to see if you needed any help or if you were stuck on those charts because i had some extra time",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i definitely default to taking charge because i can't really handle the awkwardness of not having a clear direction so i just put myself out there",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just naturally ended up taking the lead but i really tried to be super supportive and checked in with everyone like every couple of days",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just went ahead and set up a shared google drive folder on like the first day and sent out an invite and i made a really detailed project outline so we could all see what needed to be done and when it was due",
+      "decision": "accepted"
+    }
+  ]
+}

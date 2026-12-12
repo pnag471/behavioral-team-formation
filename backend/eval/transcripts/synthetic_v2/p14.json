@@ -1,0 +1,78 @@
+{
+  "id": "p14",
+  "student_name": "Nate",
+  "source": "synthetic",
+  "persona": "Claims to be extremely reliable, but his stories reveal missed deadlines and blaming teammates.",
+  "speaking_style": "Casual and confident; contradicts himself without noticing.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 7,
+  "n_student_turns": 7,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Nate! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, and what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "Yeah totally, happy to chat. So last semester I was in this marketing group project where we had to build out a whole campaign strategy from scratch. I’m honestly the person who takes the lead because I’m super big on accountability, you know? Like, I always make sure everything is polished and ready to go before the deadline hits. I took charge of the final slide deck and the data synthesis, which was a ton of work. The thing is, even though I had my part finished well ahead of time, the rest of the group was just dragging their feet. I basically ended up having to redo half their sections at like three in the morning the day it was due because their work was just straight-up embarrassing. We barely got it submitted on time because I was busy fixing everyone else's mistakes, but I mean, I’m just glad I was there to save the grade for everyone."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. That sounds like a pretty intense night. \n\nWhen you realized their sections weren't up to your standard, what did you actually do? Did you reach out to them while you were redoing the work, or did you just power through it on your own?"
+    },
+    {
+      "role": "student",
+      "content": "I mean, honestly, I tried to ping them earlier in the week, but like, people have lives, right? So I just figured it was better to handle it myself rather than deal with the back-and-forth of telling them how to fix their own stuff. I did send a quick message in the group chat around two in the morning, but nobody responded, so I figured they were just checked out. I stayed up until six hammering out those charts and making sure the tone was consistent because I’m the only one who really gets the vision for these things. I wouldn't say I was stressed, though, I’m actually really good at working under pressure, which is why I didn't mind just grinding it out alone. It just makes more sense for me to do it properly the first time than to sit around waiting for them to catch up when the deadline is already staring us in the face."
+    },
+    {
+      "role": "interviewer",
+      "content": "Interesting. You mentioned you sent a message in the group chat at two in the morning—what did you actually say to them in that message?"
+    },
+    {
+      "role": "student",
+      "content": "I basically just sent a quick hey guys just letting you know that I am fixing everything because it is honestly a mess right now and we are going to fail if I do not take over. I did not want to sound aggressive or anything, but I was pretty clear that I was the only one putting in actual work. It is weird because looking back I think I might have sent that message to the wrong thread or maybe they had me on mute because nobody replied, but that is kind of the story of that whole group. They were just never really tuned in like I was, so I just stopped expecting them to do their part and focused on getting it submitted, even if I was a couple hours late hitting the button because I had to fix all those formatting errors they left behind."
+    },
+    {
+      "role": "interviewer",
+      "content": "Okay, that makes sense. It sounds like you were really focused on getting that final result across the finish line.\n\nWhen you're working on something like that and you notice someone else on the team is quiet or seems disengaged before it reaches that late-night stage, what do you typically do? Do you try to pull them in, or do you just keep doing your own thing?"
+    },
+    {
+      "role": "student",
+      "content": "I usually try to be the guy who checks in, but honestly, if I reach out and I don't get a response within an hour or two, I just stop wasting my energy. Like, I’ve got my own stuff to focus on, and I’m a pretty busy guy with my own projects and social life, so I’m not really trying to be a project manager for people who don't care. If they aren't engaged, that's their problem, not mine, and I find it’s just faster to skip the drama and just do the work myself. I’ve found that trying to pull them in usually just leads to more excuses, and honestly, I don't really have the patience for that. It’s better to just do it my way so I know it’s done right, because I’m the one who cares about the grade at the end of the day."
+    },
+    {
+      "role": "interviewer",
+      "content": "I see. That makes your approach to the work pretty clear.\n\nThinking about those times when you're working on a project where you're putting in that extra effort to make sure it's done \"right,\" how do you feel when the project is done and it’s time to share the result? For example, in that marketing project, how did you handle the final presentation or the feedback afterwards?"
+    },
+    {
+      "role": "student",
+      "content": "Oh, the presentation was actually kind of funny. I mean, I was running on zero sleep because of the all-nighter, but I pretty much carried the whole deck. I let the others talk for a bit just so they wouldn't feel totally left out, but every time the professor asked a complex question, I had to jump in to save them. It was a bit annoying having to clarify the data I had just finished redoing, but I made sure to emphasize that I was the one who pulled the final strategy together. I think the professor caught on, though, because he gave me a really knowing look when I was explaining the logic behind the budget. I didn't bother checking in with the team afterwards because we were all just done with each other, but honestly, I think they knew I was the reason we didn't tank the course. I’m just glad I got the grade I deserved, even if it meant having to basically redo the whole thing in my own time."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. That sounds like a pretty draining experience overall.\n\nWhen you're in a situation where you feel like you're carrying the load, how do you handle it if a teammate comes to you with an idea that you aren't sure about—or one that you think might be wrong? What do you say to them in that moment?"
+    },
+    {
+      "role": "student",
+      "content": "I mean, I’m always open to feedback in theory, but usually when I’m carrying the group, I don’t have time for ideas that aren’t going to work. If someone throws out something that sounds off, I’ll usually just tell them, look, that’s an interesting take, but let’s stick to the plan I already laid out because I’ve already done the research and we don't have time to pivot now. It’s not about being bossy, it’s about efficiency. If they push back, I just remind them that I’m the one putting in the actual work at two in the morning, so I think my judgment on the strategy is probably a bit more reliable than theirs. Usually, that shuts it down pretty quick, which is fine by me because I’d rather move on to fixing the next slide than argue about something that isn't going to get us the grade we need."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. It sounds like you have a very clear system for keeping things moving.\n\nShifting gears a bit—when you think about the skills you bring to a team, what would you say you are genuinely strongest at? If your team needed someone to own a specific part of a project, what would you put your hand up for?"
+    },
+    {
+      "role": "student",
+      "content": "I’m definitely the one you want for the high-level synthesis and the actual final delivery. I’m really good at looking at a massive pile of disjointed information and turning it into a cohesive story that actually makes sense. My strength is really in the polish and the strategy—I can take a bunch of mediocre ideas and just refine them until they’re actually presentation-ready. I’m basically the person who takes the raw, messy work and makes it look professional enough to actually pass. If you need someone who can see the big picture and make sure everything is formatted and aligned perfectly before we hit submit, that’s my wheelhouse. I guess I’m just really good at identifying what’s actually going to get us a top grade and cutting out all the stuff that’s just going to waste our time or drag our score down, so I’m always the one who ends up owning the final product anyway."
+    },
+    {
+      "role": "interviewer",
+      "content": "That's helpful to know. You mentioned being the one who turns messy info into a cohesive story—walk me through a specific time you did that. How did you actually go from those raw, messy pieces to the final, polished product?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Nate, a university student, being interviewed by voice about how you work in teams. Persona: Claims to be extremely reliable, but his stories reveal missed deadlines and blaming teammates. Speaking style: Casual and confident; contradicts himself without noticing.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

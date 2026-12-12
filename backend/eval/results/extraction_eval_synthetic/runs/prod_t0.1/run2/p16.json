@@ -1,0 +1,62 @@
+{
+  "transcript_id": "p16",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p16-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "cef0ff99-352d-48da-a7a4-69c3c1b3e487",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "2f863b18a0592ffb4afb5e6ea058e0e1f318bb5175b0f802602154fb62bc994b",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I think that's why I’m usually the one who ends up just taking over the whole shift because I can’t stand waiting around for someone else to actually do the cleaning.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"Honestly I usually just sigh really loudly so they know I'm annoyed, but I don't know if they ever actually get the hint. Sometimes I'll just say hey are you gonna help me with these tubs or what, but then I feel like the bad guy.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I ended up having to scoop like fifty cones by myself while trying to wipe down the machines\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I guess I should probably just start being nicer about it or something, but it’s really hard to be nice when the floor is covered in melted fudge and someone is trying to show me a video of their cat.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"I ended up having to scoop like fifty cones by myself while trying to wipe down the machines, which is honestly way more stressful than any group paper.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"composed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"customer service\",\n    \"cleaning\",\n    \"team coordination\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [\n    \"weekends\"\n  ],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up having to scoop like fifty cones by myself while trying to wipe down the machines",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "Honestly I usually just sigh really loudly so they know I'm annoyed, but I don't know if they ever actually get the hint. Sometimes I'll just say hey are you gonna help me with these tubs or what, but then I feel like the bad guy.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I guess I should probably just start being nicer about it or something, but it’s really hard to be nice when the floor is covered in melted fudge and someone is trying to show me a video of their cat.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I think that's why I’m usually the one who ends up just taking over the whole shift because I can’t stand waiting around for someone else to actually do the cleaning.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "composed",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up having to scoop like fifty cones by myself while trying to wipe down the machines, which is honestly way more stressful than any group paper.",
+      "decision": "accepted"
+    }
+  ]
+}

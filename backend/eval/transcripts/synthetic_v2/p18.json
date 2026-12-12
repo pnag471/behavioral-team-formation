@@ -1,0 +1,70 @@
+{
+  "id": "p18",
+  "student_name": "Rosa",
+  "source": "synthetic",
+  "persona": "High initiative and takes on too much, then burns out near deadlines and gets short with people.",
+  "speaking_style": "Self-corrects a lot and restarts sentences; 'actually, no, let me back up'.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 6,
+  "n_student_turns": 6,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Rosa! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, and what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "Oh, sure, yeah, sounds good. So, actually, wait, let me think. Last semester for my sociology seminar, we had this massive group project, it was supposed to be a deep dive into urban planning policy, and I, um, I think I kind of immediately volunteered to be the lead coordinator for the whole research phase. Which, looking back, was maybe not the smartest move, but I just wanted to make sure we hit all the criteria, you know? Actually, no, let me back up. We were supposed to split the literature review into sections, but I felt like everyone else was being a bit too surface-level, so I ended up rewriting basically the entire first draft myself over one weekend. It just—I just felt like if I didn't take charge of the formatting and the citations, the grade would’ve tanked, so I guess I just took on everything, if that makes sense."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. You mentioned you felt like the others were being too surface-level—what exactly did that look like in practice, and what did you say to them when you realized you were going to rewrite the draft yourself?"
+    },
+    {
+      "role": "student",
+      "content": "Oh, well, it was, um, it was really just that they were pulling these super generic sources. Like, I’d ask for peer-reviewed studies on zoning laws and they’d drop a link to a blog post from, I don't know, three years ago? It was just frustrating. Actually, no, let me rephrase that. I didn't necessarily say anything to them at the time, at least not at first. I think I just went into our shared doc and started editing everything myself. I mean, wait, let me back up. I did send a message to the group chat, but it was probably a bit—okay, it was definitely sharp. I think I said something like, \"I've handled the heavy lifting since the current draft isn't hitting the rubric,\" which, yeah, looking back, that was probably really patronizing. I just felt so underwater because I'd already taken on the data analysis, so when I saw their sections weren't up to par, I just snapped. I didn't give them a chance to fix it, really. I just did it."
+    },
+    {
+      "role": "interviewer",
+      "content": "I hear you. It sounds like you were under a lot of pressure with the data analysis and then felt like you had to step in when the other parts didn't meet your expectations. \n\nWhen you sent that message to the group chat, what was the reaction from the others? Did anyone respond to what you said?"
+    },
+    {
+      "role": "student",
+      "content": "Oh, they, um, they didn't really say much at all, actually. I think there was just this long, dead silence in the chat for like two days? Wait, let me rephrase—there was one person, Sarah, who finally replied, but it wasn't a confrontation. She just said, oh, okay, well, let us know if you need help with the slides instead. And honestly, that made me feel even worse, because it felt like they were just backing off because I’d been so intense, but in the moment, I just took it as them being checked out. I mean, actually, no, let me back up. I think they were probably just intimidated, or maybe they just didn't want to deal with me when I was clearly spiraling. I just kept pushing through the slides on my own, too, because by then, I’d already decided that it was easier to just do it all than to try to coordinate with them again. Which, yeah, that just made me even more exhausted by the time the presentation rolled around."
+    },
+    {
+      "role": "interviewer",
+      "content": "That sounds like a pretty draining experience, especially when you ended up carrying the whole weight of the project. \n\nThinking back to that \"dead silence\" and the feeling of being exhausted—when you’re in a situation where you notice a teammate is disengaged or, like in this case, seems to be backing off, what do you usually do to try and pull them back in, or do you tend to keep your head down and finish the work yourself like you did there?"
+    },
+    {
+      "role": "student",
+      "content": "I usually try to, um, I usually start by setting up a meeting, but that almost never works. Actually, no, let me back up. I usually just send a bunch of follow-up messages asking for status updates, but then when they don't reply fast enough, I start to get really agitated. And that’s the thing, I don't actually try to pull them back in, I just—I just assume they aren't going to do it, so I stop asking. I think I justify it by telling myself I’m just being proactive, but really, I’m just setting myself up to be miserable. I don't know, I guess I just feel like if I have to explain what needs to be done, it’s going to take longer than if I just sit down and finish it myself. Or at least that's what I tell myself in the heat of the moment. It’s a terrible cycle, honestly. I just get so anxious about the final result that I stop seeing them as teammates and more like, I don't know, just people who are going to mess up my grade. Which is probably the exact reason they stay disengaged, right? I, uh, I haven't really thought about it like that before."
+    },
+    {
+      "role": "interviewer",
+      "content": "That's a really honest perspective on that cycle. It sounds like the anxiety about the outcome is a big driver for you.\n\nWhen you're in the middle of that \"heat of the moment\" and you're feeling that anxiety rise, what does your communication look like with your teammates? For example, if someone hasn't replied to a message or isn't meeting a deadline you've set, how do you handle those individual interactions compared to the group-level \"heavy lifting\" message you mentioned earlier?"
+    },
+    {
+      "role": "student",
+      "content": "It really depends, but, um, usually I start by being really, really overly polite, like I’ll send a message saying something like, hey, just checking in because I don't want anyone to feel stressed as the deadline approaches, but then—actually, no, let me back up. That only lasts for about an hour. If I don't hear back, my tone shifts almost instantly. I start sending these really short, pointed messages, like, are you going to have that finished by tonight because I need to start my part? And if they don't reply to that, I just stop communicating with them entirely. I go completely dark. I think I just get so annoyed that I don't even want to engage, so I just start working on their stuff silently. It’s like, I don't know, it’s like I’m punishing them by doing the work, but I’m really just punishing myself, aren't I? I mean, wait, let me rephrase. I just feel like if I have to chase someone down, it’s a waste of my time. So I just, I just shut down the conversation and deal with the fallout later. It’s definitely not productive, and I know it probably makes me look like a nightmare to work with."
+    },
+    {
+      "role": "interviewer",
+      "content": "I appreciate you being so open about how that pattern plays out for you. It sounds like a really frustrating loop to get caught in.\n\nYou mentioned earlier that you tend to jump in as the \"lead coordinator\" at the start, but then you end up going dark when the coordination doesn't go as you'd hoped. When you're starting a *new* project, before any of that tension has built up, how do you typically approach the division of labor? What does that initial conversation look like when you're first deciding who is doing what?"
+    },
+    {
+      "role": "student",
+      "content": "I try to sound super organized at the beginning, like, I’ll pull up a spreadsheet and set up a shared timeline with clearly marked milestones for everyone. I think I come across as really prepared, which is good, but actually, no, let me back up. What I’m really doing is trying to control the scope of the project before it even starts. I’ll say things like, oh, I’ve already done a bit of preliminary research, so why don't you guys take these specific, smaller sub-tasks? I always think I’m being helpful by breaking everything into these tiny, manageable chunks, but I think what’s actually happening is that I’m just preemptively deciding what everyone’s capability is. I mean, I try to ask people what they’re interested in, but I usually steer them toward the stuff that I think is less critical, so that if they do end up being slow, it doesn't break the whole project. Which, wait—that’s not really building a team, is it? It’s more like I’m setting up a safety net for myself. I tell them I want to be collaborative, but I think I’m really just building a system where I can track their progress and, honestly, probably judge them if they deviate from the plan I made in my head."
+    },
+    {
+      "role": "interviewer",
+      "content": "That’s a very clear picture of how you try to manage the structure. \n\nSince you’ve mentioned this tendency to take control and then eventually pull back and work alone, I’m curious about the flip side: what about when things *don't* go according to your plan? For instance, when a project hits a major roadblock or a deadline is suddenly moved up, how do you actually behave in those moments? What do you do differently than when things are going smoothly?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Rosa, a university student, being interviewed by voice about how you work in teams. Persona: High initiative and takes on too much, then burns out near deadlines and gets short with people. Speaking style: Self-corrects a lot and restarts sentences; 'actually, no, let me back up'.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

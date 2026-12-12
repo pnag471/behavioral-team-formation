@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p03",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p03-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "9d9b055a-7e6d-4622-b5cc-5e85d2cc74e7",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "8a71036ee77ae7a8622024e677a9ba0aff1feb807d521080956601643398aaa1",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I like to suggest a really quick weekly sync, maybe just fifteen minutes on Zoom or in person, just to check in on blockers, but for the day-to-day, having a centralized place where everyone can just drop a link or a quick comment is the best.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"mixed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I really, really like using a shared digital board—like Trello or Notion—where we can just see the columns for to-do, in progress, and done.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I just told him, look, I see why you want the digital reach, but we're going to lose points if we don't show local engagement. So I suggested we split the budget, maybe seventy-thirty, so we’d still get the clicks but keep the community events too.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.95\n    },\n    {\n      \"quote\": \"I think I said, honestly, if you can’t commit to the contribution level we agreed on at the start, we’re going to have to reach out to the professor to figure out how to adjust the workload or the grading criteria.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I think I said, honestly, if you can’t commit to the contribution level we agreed on at the start, we’re going to have to reach out to the professor to figure out how to adjust the workload or the grading criteria.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I usually try to ask—no, I mean, I say something like, hey, I’ve noticed the tasks aren’t updated on our board, is there a blocker I can help with?\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.85\n    },\n    {\n      \"quote\": \"I just keep it focused on the work, not on them as a person, if that makes sense.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"marketing\",\n    \"data analysis\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I think I said, honestly, if you can’t commit to the contribution level we agreed on at the start, we’re going to have to reach out to the professor to figure out how to adjust the workload or the grading criteria.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "communication_style",
+      "indicator": "mixed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I like to suggest a really quick weekly sync, maybe just fifteen minutes on Zoom or in person, just to check in on blockers, but for the day-to-day, having a centralized place where everyone can just drop a link or a quick comment is the best.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just told him, look, I see why you want the digital reach, but we're going to lose points if we don't show local engagement. So I suggested we split the budget, maybe seventy-thirty, so we’d still get the clicks but keep the community events too.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I think I said, honestly, if you can’t commit to the contribution level we agreed on at the start, we’re going to have to reach out to the professor to figure out how to adjust the workload or the grading criteria.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just keep it focused on the work, not on them as a person, if that makes sense.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I usually try to ask—no, I mean, I say something like, hey, I’ve noticed the tasks aren’t updated on our board, is there a blocker I can help with?",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I really, really like using a shared digital board—like Trello or Notion—where we can just see the columns for to-do, in progress, and done.",
+      "decision": "accepted"
+    }
+  ]
+}

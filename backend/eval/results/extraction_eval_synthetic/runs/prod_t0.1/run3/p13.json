@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p13",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p13-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "fced3f10-5acc-405d-a76b-5064d9b61794",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "67a9d8dd516ff11f640fa811873e8b87b904155567df2770f30ed34cf318437d",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I just sort of gravitated toward keeping the momentum going, whether that meant tutoring someone on their writing or just keeping a shared document updated so everyone felt like they were on the same page and didn't get buried under their own tasks.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’d grab the backend lead after our database lab and ask him to walk me through the current status of the endpoints, then I’d take that information and relay it to the front-end team in their own language\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"mixed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I just asked if he could walk me through his logic for the API calls, and by talking it through out loud, he ended up realizing himself where the conflict was.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’ve learned that if I push too hard, people dig their heels in, but if I can show them the actual outcome—like the inconsistency in the paper or a bug in the code—then it’s not my opinion against theirs anymore, it’s just the reality of the work.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I think my team members usually find it really relieving to have someone who is keeping track of the dependencies and the deadlines so that nobody feels blindsided by a conflict they didn't see coming.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I’m at my best when I’m the person who takes the scattered ideas or the individual task lists and maps out how they actually weave together into a finished product.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"It was the same in the stats class—I didn't argue against the textbook, I just asked the lead if he’d be open to running a secondary, \\\"experimental\\\" test on the data just to see if it backed up his primary finding.\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"process architecture\",\n    \"technical translation\",\n    \"documentation\",\n    \"task coordination\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I think my team members usually find it really relieving to have someone who is keeping track of the dependencies and the deadlines so that nobody feels blindsided by a conflict they didn't see coming.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "communication_style",
+      "indicator": "mixed",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I’d grab the backend lead after our database lab and ask him to walk me through the current status of the endpoints, then I’d take that information and relay it to the front-end team in their own language",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’ve learned that if I push too hard, people dig their heels in, but if I can show them the actual outcome—like the inconsistency in the paper or a bug in the code—then it’s not my opinion against theirs anymore, it’s just the reality of the work.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just asked if he could walk me through his logic for the API calls, and by talking it through out loud, he ended up realizing himself where the conflict was.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just sort of gravitated toward keeping the momentum going, whether that meant tutoring someone on their writing or just keeping a shared document updated so everyone felt like they were on the same page and didn't get buried under their own tasks.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’m at my best when I’m the person who takes the scattered ideas or the individual task lists and maps out how they actually weave together into a finished product.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "It was the same in the stats class—I didn't argue against the textbook, I just asked the lead if he’d be open to running a secondary, \"experimental\" test on the data just to see if it backed up his primary finding.",
+      "decision": "accepted"
+    }
+  ]
+}

@@ -116,6 +116,9 @@ export interface Team {
 export interface TeamGenerationRequest {
   team_size: number
   formation_mode: 'behavioral' | 'skill' | 'random'
+  // 'behavior_only' (the paper's configuration) hides skills, availability and
+  // interests from placement entirely; 'legacy' uses the weighted objective.
+  profile?: 'behavior_only' | 'legacy'
   weights: {
     skill_coverage: number
     behavioral_compat: number
@@ -141,6 +144,80 @@ export interface TeamExplanation {
   risks: string[]
   explanation: string
   team_norms: TeamNorm[]
+  // Always 'deterministic_template': no language model writes the explanation.
+  generated_by: string
+  floor: FloorStatus[]
+  trait_mix: { dimension: string; counts: { label: string; count: number }[] }[]
+  norms_note: string
+}
+
+// Floor + evidence (GET /teams/{id}/evidence). Deterministic and model-free.
+
+export type FloorState = 'holds' | 'holds_vacuously' | 'unknown' | 'violated'
+
+export interface FloorStatus {
+  dimension: string
+  policy: string
+  max_low_members: number
+  low_level: string
+  status: FloorState
+  members: { student_id: string; name: string; label: string }[]
+  low_members: string[]
+  unknown_members: string[]
+  summary: string
+}
+
+export interface EvidenceQuote {
+  dimension: string
+  indicator: string
+  polarity: 'supporting' | 'contradicting'
+  strength: 'weak' | 'medium' | 'strong'
+  quote: string
+  quote_start: number | null
+}
+
+export interface MemberEvidence {
+  student_id: string
+  name: string
+  evidence_available: boolean
+  session_id: string | null
+  run_id: string | null
+  traits: { dimension: string; label: string; evidence: EvidenceQuote[] }[]
+}
+
+export interface TeamEvidence {
+  team_id: string
+  generated_by: string
+  formation: { formation_run_id: string; formation_mode: string; profile: string; floor_policy: string } | null
+  floor: FloorStatus[]
+  members: MemberEvidence[]
+  note: string
+}
+
+// Model-off re-score (POST /teams/rescore)
+
+export interface RescoreResult {
+  model_calls: number
+  formation_run_id: string
+  profile: string
+  floor_policy: string
+  students_total: number
+  students_rescored: number
+  profiles_identical: number
+  teams_identical: boolean
+  stored_teams: string[][]
+  rescored_teams: string[][]
+  students: {
+    student_id: string
+    name: string
+    rescored: boolean
+    reason?: string
+    run_id?: string
+    profile_identical?: boolean
+    labels_identical?: boolean
+    label_differences?: Record<string, { stored: string; rescored: string }>
+  }[]
+  method: string
 }
 
 // Radar
@@ -149,6 +226,8 @@ export interface MemberRadarData {
   student_id: string
   name: string
   values: number[]
+  // Axes with no evidence, drawn at the midpoint rather than as a measurement.
+  unknown_axes: string[]
 }
 
 export interface RadarData {

@@ -34,12 +34,16 @@ export default function DashboardPage() {
   const [teamSize, setTeamSize] = useState(4)
   const [formationMode, setFormationMode] = useState<'behavioral' | 'skill' | 'random'>('behavioral')
   const [comparisonResults, setComparisonResults] = useState<Record<string, { avg_behavioral_compat: number; avg_skill_coverage: number; avg_confidence: number; avg_conflict_risk: number }>>({})
+  // Default is the paper's behavior-only configuration.
   const [weights, setWeights] = useState<Weights>({
-    skill_coverage: 0.4,
-    behavioral_compat: 0.3,
-    availability_overlap: 0.2,
-    shared_interests: 0.1,
+    skill_coverage: 0,
+    behavioral_compat: 1,
+    availability_overlap: 0,
+    shared_interests: 0,
   })
+  const behaviorOnly =
+    formationMode === 'behavioral' &&
+    weights.skill_coverage === 0 && weights.availability_overlap === 0 && weights.shared_interests === 0
 
   useEffect(() => {
     getStudents()
@@ -49,15 +53,19 @@ export default function DashboardPage() {
   }, [])
 
   const handleWeightChange = (key: keyof Weights, raw: number) => {
-    const updated = { ...weights, [key]: raw }
-    setWeights(normalizeWeights(updated))
+    setWeights({ ...weights, [key]: raw })
   }
 
   const handleGenerate = async () => {
     setError('')
     setGenerating(true)
     try {
-      const result = await generateTeams({ team_size: teamSize, weights, formation_mode: formationMode })
+      const result = await generateTeams({
+        team_size: teamSize,
+        weights: normalizeWeights(weights),
+        formation_mode: formationMode,
+        profile: behaviorOnly ? 'behavior_only' : 'legacy',
+      })
 
       const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length
       setComparisonResults(prev => ({
@@ -169,32 +177,55 @@ export default function DashboardPage() {
         {/* Weight sliders */}
         <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
           <h2 className="font-semibold text-slate-800 mb-1 text-base">Matching Weights</h2>
-          <p className="text-xs text-slate-400 mb-5">
+          <p className="text-xs text-slate-400 mb-2">
             Adjust the importance of each factor. Weights are auto-normalized to sum to 100%.
           </p>
+          <p className={`text-xs mb-5 rounded-lg px-3 py-2 ${behaviorOnly ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+            {behaviorOnly
+              ? 'Behavior-only (default): placement uses only the evidence-backed behavioral labels, under the accountability and cooperativeness floor. Skills, availability and interests are excluded entirely.'
+              : 'Weighted mode: skills are listed by the model and are not quote-verified, and interview profiles carry no availability or interests. Set those three to 0% for the evidence-only configuration.'}
+          </p>
           <div className="flex flex-col gap-5">
-            {WEIGHT_META.map(({ key, label, description }) => (
-              <div key={key}>
-                <div className="flex justify-between items-center mb-1">
-                  <div>
-                    <span className="text-sm font-medium text-slate-700">{label}</span>
-                    <p className="text-xs text-slate-400">{description}</p>
+            {WEIGHT_META.map(({ key, label, description }) => {
+              const used = Object.entries(weights)
+                .filter(([k]) => k !== key)
+                .reduce((sum, [, v]) => sum + v, 0)
+              const max = Math.max(0, 100 - used)
+              return (
+                <div key={key}>
+                  <div className="flex justify-between items-center mb-1">
+                    <div>
+                      <span className="text-sm font-medium text-slate-700">{label}</span>
+                      <p className="text-xs text-slate-400">{description}</p>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="number"
+                        min={0}
+                        max={max}
+                        value={Math.round(weights[key] * 100)}
+                        onChange={(e) => {
+                          const val = Math.min(max, Math.max(0, parseInt(e.target.value) || 0))
+                          handleWeightChange(key, val / 100)
+                        }}
+                        className="w-16 text-right border border-slate-200 rounded-lg px-2 py-1 text-sm font-bold text-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-blue-300"
+                      />
+                      <span className="text-sm text-slate-400">%</span>
+                    </div>
                   </div>
-                  <span className="text-sm font-bold text-[#1e3a8a] w-10 text-right">
-                    {Math.round(weights[key] * 100)}%
-                  </span>
                 </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={weights[key]}
-                  onChange={(e) => handleWeightChange(key, parseFloat(e.target.value))}
-                  className="w-full accent-[#1e3a8a]"
-                />
-              </div>
-            ))}
+              )
+            })}
+          </div>
+          <div className="flex justify-between items-center pt-3 border-t border-slate-100 mt-1">
+            <span className="text-xs text-slate-500">Total</span>
+            <span className={`text-xs font-bold ${
+              Math.round(Object.values(weights).reduce((a, b) => a + b, 0) * 100) === 100
+                ? 'text-emerald-600'
+                : 'text-amber-500'
+            }`}>
+              {Math.round(Object.values(weights).reduce((a, b) => a + b, 0) * 100)}% / 100%
+            </span>
           </div>
         </div>
 

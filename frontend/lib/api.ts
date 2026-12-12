@@ -1,4 +1,6 @@
 import type {
+  RescoreResult,
+  TeamEvidence,
   AssessmentRequest,
   AssessmentResult,
   RadarData,
@@ -55,3 +57,11 @@ export const getTeamExplanation = (teamId: string): Promise<TeamExplanation> =>
 
 export const getTeamRadar = (teamId: string): Promise<RadarData> =>
   request(`/teams/${teamId}/radar`)
+
+export const getTeamEvidence = (teamId: string): Promise<TeamEvidence> =>
+  request(`/teams/${teamId}/evidence`)
+
+// Re-scores every student from stored evidence with no model call, re-runs
+// formation with the stored request, and reports whether everything matches.
+export const rescoreTeams = (): Promise<RescoreResult> =>
+  request('/teams/rescore', { method: 'POST' })

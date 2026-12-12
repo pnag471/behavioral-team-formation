@@ -1,0 +1,70 @@
+{
+  "transcript_id": "p15",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p15-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "484baceb-df1d-4c52-9135-668ce2d57391",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "98b0093bf868c2eabbc9138ac6ce43a0edc9d6cdb2d7851efbe72b261241443d",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I remember saying, like, hey, we’re all clearly just super passionate about making this thing look good, but maybe we can map out, like, the pros and cons of both ideas on the whiteboard? So I grabbed a marker and, you know, started writing down the key points from both sides\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"i just, um, i sent them a quick, like, private message. i just said, hey, i’ve noticed you’ve been a bit quiet lately and i’m, like, just checking in to see if you’re okay or if, like, the workload is just too much right now.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"i’m definitely more of, like, a steady stream kind of person. i think, um, for me, knowing what everyone is up to, like, even in small ways, just makes the whole project feel way less, you know, isolated.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"mixed\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"if i’m hitting a wall, i’ll just, um, send a message to the group as soon as i realize i’m stuck. i’ll say something like, hey, i’ve hit a bit of a roadblock with this specific data analysis, and i’m, like, wondering if anyone has a different perspective\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"i really try to avoid, like, pointing fingers because i feel like that just makes everyone defensive and, um, it doesn't actually fix the problem. it’s more about, like, what can we learn from this for the next time?\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"if the team needed someone to, like, own the project timeline or to, um, translate our group discussions into, like, a concrete outline or a final draft, i’d definitely, like, put my hand up for that.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"synthesizing information\",\n    \"project timeline management\",\n    \"facilitation\",\n    \"data analysis\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "communication_style",
+      "indicator": "mixed",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i’m definitely more of, like, a steady stream kind of person. i think, um, for me, knowing what everyone is up to, like, even in small ways, just makes the whole project feel way less, you know, isolated.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "i just, um, i sent them a quick, like, private message. i just said, hey, i’ve noticed you’ve been a bit quiet lately and i’m, like, just checking in to see if you’re okay or if, like, the workload is just too much right now.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "if i’m hitting a wall, i’ll just, um, send a message to the group as soon as i realize i’m stuck. i’ll say something like, hey, i’ve hit a bit of a roadblock with this specific data analysis, and i’m, like, wondering if anyone has a different perspective",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I remember saying, like, hey, we’re all clearly just super passionate about making this thing look good, but maybe we can map out, like, the pros and cons of both ideas on the whiteboard? So I grabbed a marker and, you know, started writing down the key points from both sides",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "if the team needed someone to, like, own the project timeline or to, um, translate our group discussions into, like, a concrete outline or a final draft, i’d definitely, like, put my hand up for that.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "i really try to avoid, like, pointing fingers because i feel like that just makes everyone defensive and, um, it doesn't actually fix the problem. it’s more about, like, what can we learn from this for the next time?",
+      "decision": "accepted"
+    }
+  ]
+}

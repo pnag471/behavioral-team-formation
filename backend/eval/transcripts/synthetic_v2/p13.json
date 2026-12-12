@@ -1,0 +1,70 @@
+{
+  "id": "p13",
+  "student_name": "Mei",
+  "source": "synthetic",
+  "persona": "Balanced, experienced team member across many projects; neither notably high nor low on anything.",
+  "speaking_style": "Long storytelling answers that mix details from two or three different projects in one go.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 6,
+  "n_student_turns": 6,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Mei! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "Yeah, that sounds great, I'm happy to walk you through how I usually handle things. Actually, I was just thinking about two projects I wrapped up last month that felt pretty typical for me. In my environmental policy class, we were doing this big group research paper on urban zoning, and simultaneously I was working on a coding project for my web development course where we had to build a functional app from scratch. For the zoning paper, we had this one member who was really struggling to get his section written because he was overwhelmed by the data sets, so I ended up sitting down with him in the library for a couple of hours to help organize his thoughts into an outline, which actually reminded me of how I handled the coding project, because in that group, the issue was more about miscommunication regarding the API integration. I found myself acting as the bridge there, just consistently checking in with our backend lead to make sure his progress actually matched up with what the front-end designers needed. It’s funny because in both cases, I wasn't the designated project lead or anything, I just sort of gravitated toward keeping the momentum going, whether that meant tutoring someone on their writing or just keeping a shared document updated so everyone felt like they were on the same page and didn't get buried under their own tasks. It felt like a really balanced way to contribute without needing to be the one dictating every single move, just keeping the energy steady until we hit the deadline."
+    },
+    {
+      "role": "interviewer",
+      "content": "That’s interesting. You mentioned sitting down with that teammate in the library to help him organize his thoughts—walk me through how that conversation started. Did he ask for help, or did you notice the delay and decide to step in?"
+    },
+    {
+      "role": "student",
+      "content": "Honestly it was a bit of a mix of both, but mostly it started because I noticed the gap in our shared Google Doc. We were three days out from the deadline and his section was still just a few bullet points while the rest of us had drafted full paragraphs. I didn't want to overstep or make him feel like I was micromanaging, so I actually just messaged him on Slack and said hey, I’m planning on being in the library for a few hours to polish my part of the intro, are you around if you want to tackle the data section together so we can sync up our arguments? I think framing it that way made it feel less like I was pointing out his slowness and more like a collaborative study session. When he showed up, he looked pretty stressed, so I just started by asking him what his main takeaway from the zoning data was, and once he started talking, he had all these great insights, he just hadn't known how to structure them. It was a lot like that backend lead in my dev project—I didn't wait for him to admit he was stuck because sometimes people are embarrassed to say they don't know the next step. I just asked if he could walk me through his logic for the API calls, and by talking it through out loud, he ended up realizing himself where the conflict was. In both situations, it was really just about creating a space where saying I'm stuck didn't feel like a failure, and usually once the pressure of the blank page is gone, they can handle the heavy lifting themselves."
+    },
+    {
+      "role": "interviewer",
+      "content": "Got it. That makes sense.\n\nYou mentioned that in the web development project, you were acting as a bridge between the backend lead and the front-end designers. When you noticed that their progress wasn't matching up, what specifically did you do to address that? Did you hold a meeting, or was it more of a one-on-one approach?"
+    },
+    {
+      "role": "student",
+      "content": "It started out as a bit of both, but I realized quickly that a big, formal meeting was just going to add more pressure and potentially put people on the defensive. What I did was start a dedicated channel for the integration process so we could stop pinging everyone about every little detail, but then I made a habit of doing quick fifteen-minute check-ins. I’d grab the backend lead after our database lab and ask him to walk me through the current status of the endpoints, then I’d take that information and relay it to the front-end team in their own language—mostly showing them which data structures were ready to be mapped. It was very similar to how I handled the peer review for the policy paper, where I didn't want to overhaul the whole group's workflow, so I just kept a running log of what needed to be addressed next. By acting as a sort of translator between the two sides in the dev project, I could flag when the front-end designers were building components that the current backend API couldn't actually support yet, which saved us from having to scrap a whole week of work. I found that if I just kept the information flowing between them in small, low-stakes updates, nobody felt like they were being called out for falling behind. It kept the tension low and allowed us to fix those mismatches before they became massive roadblocks, which I think is why we managed to get the build finished with time to spare for debugging."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense—acting as a translator to head off those roadblocks early. \n\nThinking about those two projects, was there ever a moment where someone disagreed with your suggestion or your approach to the workflow? How did that play out?"
+    },
+    {
+      "role": "student",
+      "content": "Yeah, that definitely happens, and it’s always a bit of a delicate moment. In the zoning paper project, there was one teammate who really pushed back when I suggested we rewrite the introduction to better align with the data findings we’d settled on later in the process. He felt that the intro was already solid and that changing it was just extra work that wouldn't change our final grade. It was pretty similar to the dev project, actually, when the frontend team felt like I was being overly cautious by suggesting they wait on the styling until the backend endpoints were fully stable. In both cases, the tension came from people feeling like their prior effort was being dismissed. With the policy paper, I didn't try to win an argument; I just asked if we could do a quick read-through of the intro alongside the final conclusion to see if the arguments actually flowed, and once he heard them back-to-back, he pointed out the inconsistency himself. For the coding project, I just invited the lead designer to shadow a quick test run of the backend, which immediately made it clear why the current setup wasn't ready for styling. I’ve learned that if I push too hard, people dig their heels in, but if I can show them the actual outcome—like the inconsistency in the paper or a bug in the code—then it’s not my opinion against theirs anymore, it’s just the reality of the work. Usually, they shift their position pretty quickly because they want the end result to be good just as much as I do, and it stops feeling like a personal disagreement and starts feeling like a team problem we're solving together."
+    },
+    {
+      "role": "interviewer",
+      "content": "That's an interesting way to navigate those moments. \n\nWhen you're working in a team like that, what happens if you find yourself needing to step up to keep things moving, but someone else is already technically in a position of authority or the designated lead? How do you handle that dynamic?"
+    },
+    {
+      "role": "student",
+      "content": "That is a tricky dynamic, for sure, and I have found myself in that spot a few times. During that same coding project, we did have a designated project manager who was really focused on the timeline and the budget—we were using a paid API service, so he was obsessed with not going over our subscription limit. There was a point where his focus on the costs was actually stalling our progress because he kept blocking any experimentation that might burn through our credit tokens. It felt a lot like a group project I had in my statistics lab where our lead was so intent on strictly following the textbook formula that he was ignoring the fact that our specific dataset had a massive outlier that required a different approach. In both cases, I felt like I had to be careful not to undermine their authority, because they were technically responsible for the final delivery, but I also couldn't just sit back while we hit a wall. What I usually do is frame my suggestion as a way to support their goals rather than a correction of their methods. In the dev project, I didn't say the manager was wrong; I just brought him a breakdown of how much the experimental phase would actually cost versus the cost of starting over if the initial plan didn't work. I basically played the role of a consultant. It was the same in the stats class—I didn't argue against the textbook, I just asked the lead if he’d be open to running a secondary, \"experimental\" test on the data just to see if it backed up his primary finding. It makes it feel like I am just providing more data for them to make their decision. I think people are usually happy to change course as long as they feel like they’re the ones making the final call, and it keeps the team from fracturing into a power struggle, which is always the biggest risk when someone is officially in charge but the team starts to drift."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense—framing it as data or support to keep the momentum going without stepping on toes.\n\nShifting gears a bit, let's talk about you and your strengths. When you're in a team, what would you say you're genuinely strongest at? If your team needed someone to own a specific part of the process, what would you put your hand up for?"
+    },
+    {
+      "role": "student",
+      "content": "I think if I had to put my hand up for one thing, it would definitely be the process architecture—the glue work, if you want to call it that. I’m at my best when I’m the person who takes the scattered ideas or the individual task lists and maps out how they actually weave together into a finished product. It’s what I ended up doing in both that urban zoning paper and the web development project; I’m very comfortable being the one who sets up the shared folder structure, keeps the task board updated, or creates the master document where everyone knows exactly where to look for the most current information. I really enjoy the structural side of things, like figuring out how to reconcile the front-end design mockups with the backend data limitations so that there isn't a conflict later on. It’s not about being the loudest person in the room or the one who presents the final work—in fact, I’m often perfectly happy to let someone else handle the public presentation—but I love being the person who ensures that the foundation is actually solid. I think my team members usually find it really relieving to have someone who is keeping track of the dependencies and the deadlines so that nobody feels blindsided by a conflict they didn't see coming. It makes the work feel more predictable, and honestly, I find that when the process is clear, the actual collaborative part of the project becomes a lot less stressful for everyone involved."
+    },
+    {
+      "role": "interviewer",
+      "content": "That sounds like a role that keeps a lot of projects from falling apart. Since you enjoy that \"glue work,\" is there a particular area or type of responsibility that you’d prefer to avoid? Like, what would be a hard no for you on a team?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Mei, a university student, being interviewed by voice about how you work in teams. Persona: Balanced, experienced team member across many projects; neither notably high nor low on anything. Speaking style: Long storytelling answers that mix details from two or three different projects in one go.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

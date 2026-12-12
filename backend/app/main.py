@@ -9,8 +9,8 @@ from typing import List
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.models import Student, Team
-from app.database import init_db, SessionLocal, StudentDB
+from app.models import FamiliarityEdge, Student, Team
+from app.database import init_db, SessionLocal, StudentDB, FamiliarityDB
 
 # ---------------------------------------------------------------------------
 # Lifespan: seed data on startup
@@ -39,6 +39,32 @@ async def lifespan(app: FastAPI):
                 )
                 db.add(db_student)
             db.commit()
+
+        existing_familiarity = db.query(FamiliarityDB).first()
+        if not existing_familiarity:
+            from app.familiarity import canonical_pair
+            import uuid as _uuid
+
+            familiarity_seed_path = Path(__file__).parent.parent / "sample_familiarity.json"
+            if familiarity_seed_path.exists():
+                with open(familiarity_seed_path) as f:
+                    edges = json.load(f)
+                # Only edges between students on this roster: a DB seeded with a
+                # different cohort (e.g. the demo DB) gets no dangling sample edges.
+                roster = {sid for (sid,) in db.query(StudentDB.id).all()}
+                for raw in edges:
+                    edge = FamiliarityEdge(**raw)
+                    if edge.student_a_id not in roster or edge.student_b_id not in roster:
+                        continue
+                    a, b = canonical_pair(edge.student_a_id, edge.student_b_id)
+                    db.add(FamiliarityDB(
+                        id=str(_uuid.uuid4()),
+                        student_a_id=a,
+                        student_b_id=b,
+                        strength=edge.strength,
+                        source=edge.source,
+                    ))
+                db.commit()
     finally:
         db.close()
 
@@ -63,11 +89,15 @@ app.add_middleware(
 )
 
 # Import routers after app is created to avoid circular imports
-from app import behavioral_analysis, matching, explainability  # noqa: E402
+from app import behavioral_analysis, matching, explainability, conversation, familiarity, preferences, reproducibility
 
 app.include_router(behavioral_analysis.router)
 app.include_router(matching.router)
 app.include_router(explainability.router)
+app.include_router(conversation.router)
+app.include_router(familiarity.router)
+app.include_router(preferences.router)
+app.include_router(reproducibility.router)
 
 
 # ---------------------------------------------------------------------------
@@ -117,3 +147,23 @@ def add_student(student: Student):
         return student
     finally:
         db.close()
+
+@app.get("/students/{student_id}", response_model=Student)
+def get_student(student_id: str):
+        db = SessionLocal()
+        try:
+            s = db.query(StudentDB).filter(StudentDB.id == student_id).first()
+            if not s:
+                raise HTTPException(status_code=404, detail="Student not found")
+            return Student(
+                id=s.id,
+                name=s.name,
+                competence_signature=s.competence_signature,
+                work_rhythm_signature=s.work_rhythm_signature,
+                collaboration_signature=s.collaboration_signature,
+                motivation_layer=s.motivation_layer,
+                confidence_layer=s.confidence_layer,
+                under_determined_dims=s.under_determined_dims or [],
+            )
+        finally:
+            db.close()

@@ -1,0 +1,70 @@
+{
+  "transcript_id": "p19",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p19-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "a3416ed1-d4cc-4fd2-a631-b384141974a1",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "531e878a5b07e74ff8973cebd63684fc9f4d38a72e79dbf09869ec91c2b49c44",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I tell them, okay, I can do the slide for the history of the company. It take me maybe two hours, I just copy information from website, and then I send it to her.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I not want to fight about it because that take too much energy. If they want to do it that way, I just let them.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I never be the one to start it, that is too much work for me.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"emergent\",\n      \"polarity\": \"contradicting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I wait twelve hours, then I just type, yeah sounds good, let me know what you want me to do.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I am good at being the person who does the boring work that nobody else wants to touch, as long as I do not have to think about the big picture or worry about how it all fits together.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"developing\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I just sit there and look at my phone under the table.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    }\n  ],\n  \"primary_skills\": [\n    \"slide creation\",\n    \"data formatting\",\n    \"copying and pasting\"\n  ],\n  \"skill_depth\": \"beginner\",\n  \"skill_no_gos\": [\n    \"coordinating schedules\",\n    \"leading group meetings\",\n    \"presenting in front of class\",\n    \"managing people\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I wait twelve hours, then I just type, yeah sounds good, let me know what you want me to do.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I not want to fight about it because that take too much energy. If they want to do it that way, I just let them.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "developing",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I am good at being the person who does the boring work that nobody else wants to touch, as long as I do not have to think about the big picture or worry about how it all fits together.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I just sit there and look at my phone under the table.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I tell them, okay, I can do the slide for the history of the company. It take me maybe two hours, I just copy information from website, and then I send it to her.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "emergent",
+      "polarity": "contradicting",
+      "strength": "medium",
+      "quote": "I never be the one to start it, that is too much work for me.",
+      "decision": "excluded:contradicting"
+    }
+  ]
+}

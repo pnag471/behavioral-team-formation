@@ -1,0 +1,86 @@
+{
+  "transcript_id": "p09",
+  "condition": "prod_t0.1",
+  "k": 2,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run2-p09-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "6de9c20e-cb60-4ed1-9dfe-3a381eab9576",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "6f765c2d5d2758b9035ac4b3c81c41d1618272974ded0d97c3572de40a33da8a",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I tried to step in and suggest we hold a quick sync just to make sure everyone actually felt heard, since it felt like some voices were sort of getting drowned out.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I really tried to, like, physically sort of pause after the person who was pushing for the quantitative side finished talking. I sort of just made a point to look at the screen—or, well, watch the little boxes—and just kind of ask, I don’t know, does anyone else have a different feeling about that?\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"facilitative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I guess I just really worry about making people feel backed into a corner, so I’d probably just keep trying to steer us toward a solution that felt like a group effort, even if it took a little bit longer\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"collaborative\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’ll usually just send a message saying, hey, I’ve hit a bit of a wall with this part, and I’m sorry, but I might need an extra day or maybe some help with a specific part.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"proactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I guess when it still didn’t happen, I eventually had to be a bit more direct and say, look, I’m really concerned we’re going to get a bad grade if this doesn't get finished, and I hate to be that person, but I feel like we need to update the group or maybe ask for an extension together.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"assertive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I guess I just really worry about making people feel backed into a corner, so I’d probably just keep trying to steer us toward a solution that felt like a group effort, even if it took a little bit longer\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I guess I just had to prioritize the project at that point, even if it felt like I was, I don't know, being a bit pushy\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I guess I just really worry about making people feel backed into a corner, so I’d probably just keep trying to steer us toward a solution that felt like a group effort, even if it took a little bit longer\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"adaptive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    }\n  ],\n  \"primary_skills\": [\n    \"facilitation\",\n    \"conflict resolution\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I guess I just had to prioritize the project at that point, even if it felt like I was, I don't know, being a bit pushy",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "assertive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I guess when it still didn’t happen, I eventually had to be a bit more direct and say, look, I’m really concerned we’re going to get a bad grade if this doesn't get finished, and I hate to be that person, but I feel like we need to update the group or maybe ask for an extension together.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "collaborative",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I guess I just really worry about making people feel backed into a corner, so I’d probably just keep trying to steer us toward a solution that felt like a group effort, even if it took a little bit longer",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I guess I just really worry about making people feel backed into a corner, so I’d probably just keep trying to steer us toward a solution that felt like a group effort, even if it took a little bit longer",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "proactive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’ll usually just send a message saying, hey, I’ve hit a bit of a wall with this part, and I’m sorry, but I might need an extra day or maybe some help with a specific part.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I really tried to, like, physically sort of pause after the person who was pushing for the quantitative side finished talking. I sort of just made a point to look at the screen—or, well, watch the little boxes—and just kind of ask, I don’t know, does anyone else have a different feeling about that?",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "facilitative",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I tried to step in and suggest we hold a quick sync just to make sure everyone actually felt heard, since it felt like some voices were sort of getting drowned out.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "adaptive",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I guess I just really worry about making people feel backed into a corner, so I’d probably just keep trying to steer us toward a solution that felt like a group effort, even if it took a little bit longer",
+      "decision": "accepted"
+    }
+  ]
+}

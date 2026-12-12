@@ -1,0 +1,102 @@
+{
+  "transcript_id": "p06",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p06-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "fe271f03-6aae-47bb-ace9-1d5d13fd94e4",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "fc437ce67bb9d382e324a47d617f0630dadb4fcd6f165d7aa045f78e4c193fdb",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I define the scope, I break it into micro-tasks, and I assign hard deadlines—not the professor’s deadline, mine. Usually three days earlier.\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I sent a blast in the group chat. Very direct. I said, look, if the data isn't in by Friday, we're cooked.\",\n      \"dimension\": \"communication_style\",\n      \"indicator\": \"async\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’m not a delegator, I’m an executor. You give me a deadline, I hit it.\",\n      \"dimension\": \"execution_style\",\n      \"indicator\": \"methodical\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"Reach out? To Dave? Not a chance. Waste of breath.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’ll make it clear: I’m the project manager. I hold the keys to the final file.\",\n      \"dimension\": \"leadership_style\",\n      \"indicator\": \"directive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 1.0\n    },\n    {\n      \"quote\": \"I didn't even tell them. I just pulled an all-nighter. Redid the whole deck myself.\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I don’t trust people to pivot under pressure. Most people just fold. I’m not a delegator, I’m an executor.\",\n      \"dimension\": \"help_seeking\",\n      \"indicator\": \"independent\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"If they don't like my pace, they can find another group to fail with.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"Why even risk the grade on someone else’s incompetence?\",\n      \"dimension\": \"safety_contribution\",\n      \"indicator\": \"low\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I looked at that deck and my blood pressure just spiked. Honestly, I could feel the clock ticking. Tick, tick, tick.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"reactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"data analysis\",\n    \"report synthesis\",\n    \"project management\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [\n    \"delegation\"\n  ],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I didn't even tell them. I just pulled an all-nighter. Redid the whole deck myself.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "communication_style",
+      "indicator": "async",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I sent a blast in the group chat. Very direct. I said, look, if the data isn't in by Friday, we're cooked.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "Reach out? To Dave? Not a chance. Waste of breath.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "If they don't like my pace, they can find another group to fail with.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "execution_style",
+      "indicator": "methodical",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’m not a delegator, I’m an executor. You give me a deadline, I hit it.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "help_seeking",
+      "indicator": "independent",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I don’t trust people to pivot under pressure. Most people just fold. I’m not a delegator, I’m an executor.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "leadership_style",
+      "indicator": "directive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I’ll make it clear: I’m the project manager. I hold the keys to the final file.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I define the scope, I break it into micro-tasks, and I assign hard deadlines—not the professor’s deadline, mine. Usually three days earlier.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "safety_contribution",
+      "indicator": "low",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "Why even risk the grade on someone else’s incompetence?",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "reactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I looked at that deck and my blood pressure just spiked. Honestly, I could feel the clock ticking. Tick, tick, tick.",
+      "decision": "accepted"
+    }
+  ]
+}

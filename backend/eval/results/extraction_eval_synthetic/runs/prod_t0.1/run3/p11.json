@@ -1,0 +1,78 @@
+{
+  "transcript_id": "p11",
+  "condition": "prod_t0.1",
+  "k": 3,
+  "endpoint_status": 200,
+  "attempts": [
+    {
+      "session_id": "spanverify-prod_t0.1-run3-p11-a0",
+      "status": 200,
+      "error": null
+    }
+  ],
+  "run_id": "2c55eed2-03a2-4c18-803f-a814fcd70b2c",
+  "model_name": "gemini-3.1-flash-lite",
+  "temperature": 0.1,
+  "prompt_version": "evidence_extraction:b936b38118d0",
+  "prompt_hash": "99ee24631c30801d31bce725da0c1c8f2f06f5f82fb5815d3b0c9dcf77085313",
+  "rubric_version": "v1",
+  "raw_response": "{\n  \"evidence\": [\n    {\n      \"quote\": \"I had these giant binder tabs set up for all our research articles because I was just terrified we'd miss a deadline\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I ended up asking my group mates to check my draft slides like three days before they were due\",\n      \"dimension\": \"planning_style\",\n      \"indicator\": \"planner\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I didn't want to bother them again because I already felt like I was being... I don't know, a bit of a nuisance with all my emails, so I just added the section myself\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I’m usually way too scared to bring it up directly because I don't want to come across as bossy or like I'm hovering.\",\n      \"dimension\": \"conflict_style\",\n      \"indicator\": \"avoidant\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.9\n    },\n    {\n      \"quote\": \"I usually just end up doing extra work myself or offering to take on their part if they're busy\",\n      \"dimension\": \"accountability\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.8\n    },\n    {\n      \"quote\": \"I just get so anxious about the grade that I'd rather just, um, do the work than ask them about it.\",\n      \"dimension\": \"cooperativeness\",\n      \"indicator\": \"high\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"medium\",\n      \"confidence\": 0.7\n    },\n    {\n      \"quote\": \"I spent the whole night frantically cross-referencing their notes with mine because I was just... I don’t know, I just didn’t want to let them down, I guess.\",\n      \"dimension\": \"stress_response\",\n      \"indicator\": \"reactive\",\n      \"polarity\": \"supporting\",\n      \"strength\": \"strong\",\n      \"confidence\": 0.8\n    }\n  ],\n  \"primary_skills\": [\n    \"data visualization\",\n    \"research\",\n    \"drafting slides\"\n  ],\n  \"skill_depth\": \"intermediate\",\n  \"skill_no_gos\": [],\n  \"unavailable_times\": [],\n  \"timezone_notes\": \"\"\n}",
+  "endpoint_stored_decisions": [
+    {
+      "dimension": "accountability",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I usually just end up doing extra work myself or offering to take on their part if they're busy",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I didn't want to bother them again because I already felt like I was being... I don't know, a bit of a nuisance with all my emails, so I just added the section myself",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "conflict_style",
+      "indicator": "avoidant",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I’m usually way too scared to bring it up directly because I don't want to come across as bossy or like I'm hovering.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "cooperativeness",
+      "indicator": "high",
+      "polarity": "supporting",
+      "strength": "medium",
+      "quote": "I just get so anxious about the grade that I'd rather just, um, do the work than ask them about it.",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I ended up asking my group mates to check my draft slides like three days before they were due",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "planning_style",
+      "indicator": "planner",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I had these giant binder tabs set up for all our research articles because I was just terrified we'd miss a deadline",
+      "decision": "accepted"
+    },
+    {
+      "dimension": "stress_response",
+      "indicator": "reactive",
+      "polarity": "supporting",
+      "strength": "strong",
+      "quote": "I spent the whole night frantically cross-referencing their notes with mine because I was just... I don’t know, I just didn’t want to let them down, I guess.",
+      "decision": "accepted"
+    }
+  ]
+}

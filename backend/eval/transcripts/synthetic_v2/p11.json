@@ -1,0 +1,54 @@
+{
+  "id": "p11",
+  "student_name": "Kavya",
+  "source": "synthetic",
+  "persona": "Gets anxious under deadline stress; asks for help early and over-prepares; very cooperative.",
+  "speaking_style": "Apologetic and nervous; trails off mid-thought and says 'sorry, what was the question again'.",
+  "interview_completed_naturally": false,
+  "stopped_at_student_turns": 4,
+  "n_student_turns": 4,
+  "history": [
+    {
+      "role": "interviewer",
+      "content": "Hey Kavya! I'm going to ask you some questions about your experience working in teams — things like situations you've dealt with, how you like to work, what you're good at. There are genuinely no right or wrong answers, I'm just trying to get a real sense of how you work. Sound good?\n\nTo start — tell me about a team project you've worked on recently. Doesn't have to be perfect, just one that comes to mind."
+    },
+    {
+      "role": "student",
+      "content": "Oh, um, hi. Okay, yeah, that sounds okay. Sorry, I’m a little nervous. So, um, for my sociology seminar last semester we had this group project where we had to analyze local urban transit patterns. It was really... well, it felt really big at the time. I was put in a group with three other people and I just got so worried about getting the data visualization right that I think I might have started pestering everyone a bit early. I had these giant binder tabs set up for all our research articles because I was just terrified we'd miss a deadline, and, um, sorry, what was the question again? Oh right, the project. Yeah, so I ended up asking my group mates to check my draft slides like three days before they were due because I just couldn't sleep worrying about the formatting, but everyone was actually really nice about it. It turned out okay in the end, I think."
+    },
+    {
+      "role": "interviewer",
+      "content": "No need to be nervous at all, that sounds like a totally normal experience for a group project. \n\nIt’s interesting that you felt that push to get the slides done early. When you reached out to your group mates to check those drafts three days early, how did they actually respond? Did they have any feedback, or did they have their own pieces of the project ready to look at by then?"
+    },
+    {
+      "role": "student",
+      "content": "Oh, um, well, they were actually... they were surprisingly calm about it, which honestly just made me feel even more frantic, I think? Sorry, that sounds weird, but I just felt like I was the only one losing sleep over the citations. But yeah, Sarah, she’s in my program, she actually emailed me back almost immediately and said it was a huge relief to see the structure already laid out because she’d been stuck on the historical data part. She pointed out that I’d missed a section on bus ridership trends in the suburbs, which, oh god, I totally had, and I just felt so embarrassed, but she was really gentle about it. And then, um, wait, sorry, what was the question again? Right, the feedback. Yeah, they were helpful, but it made me realize I hadn’t even looked at their parts yet, so I spent the whole night frantically cross-referencing their notes with mine because I was just... I don’t know, I just didn’t want to let them down, I guess."
+    },
+    {
+      "role": "interviewer",
+      "content": "That makes sense. It sounds like you were really locked into your own piece of the puzzle. \n\nWhen you realized you had missed that section on bus ridership and started cross-referencing everything, what did that look like in practice? Did you reach back out to Sarah or the others to coordinate that, or did you just dive in and fix it yourself?"
+    },
+    {
+      "role": "student",
+      "content": "Um, well, I think I just sort of dove in? I mean, I spent, like, five hours just scrolling through the city transit archives on the library portal because I was so worried about being the reason we lost points. I didn't want to bother them again because I already felt like I was being... I don't know, a bit of a nuisance with all my emails, so I just added the section myself and then sent a long message explaining where I found the data and, um, sorry, what was the question again? Right, the coordination. Yeah, I just sent them an updated draft and asked if it was okay, and thankfully they were totally fine with it, but I stayed up until four in the morning just checking the margins and the font sizes over and over because I was just... so terrified of a silly mistake ruining everything for the rest of them."
+    },
+    {
+      "role": "interviewer",
+      "content": "I hear you—it sounds like you felt a heavy sense of responsibility to make sure the final product was polished. \n\nThinking back to that night when you were doing that extra work on your own, it sounds like you were balancing wanting to be helpful with a worry about being a \"nuisance.\" How do you generally handle it if you notice someone else on a team is falling behind or missing their own deadlines? Is that something you’d bring up directly, or do you tend to find a different way to manage it?"
+    },
+    {
+      "role": "student",
+      "content": "Oh, that's a really hard one. I honestly get so panicked if I think someone is falling behind, but I’m usually way too scared to bring it up directly because I don't want to come across as bossy or like I'm hovering. If I notice a deadline is approaching and someone hasn't posted their part in the shared folder, I usually try to send a really, really casual message—like, just asking if they need help finding a source or if they want to hop on a quick call just to, you know, brainstorm? I guess I just try to frame it as me needing help with something else so it doesn't feel like I'm checking up on them, because the thought of an awkward confrontation makes me feel so sick. But, um, wait, what was the question? Right, dealing with people falling behind. Yeah, so I usually just end up doing extra work myself or offering to take on their part if they're busy, which I know probably isn't the best strategy, but I just get so anxious about the grade that I'd rather just, um, do the work than ask them about it. Sorry, that sounds kind of avoidant, doesn't it?"
+    },
+    {
+      "role": "interviewer",
+      "content": "It’s not about whether it’s \"avoidant\" or not—I’m just trying to get a picture of how you navigate those moments. It sounds like you prefer to absorb the extra work rather than risk that awkwardness.\n\nHas there ever been a time where you *couldn't* just pick up the slack—maybe because the task was too big or you were just too swamped—and you actually had to address the fact that someone wasn't contributing? What did you do in that specific instance?"
+    }
+  ],
+  "generation": {
+    "interviewer": "real POST /conversation/start + /conversation/turn (prompts/interview_system.txt)",
+    "student_simulator_model": "gemini-3.1-flash-lite",
+    "student_simulator_temperature": 1.0,
+    "student_simulator_system_prompt": "You are role-playing Kavya, a university student, being interviewed by voice about how you work in teams. Persona: Gets anxious under deadline stress; asks for help early and over-prepares; very cooperative. Speaking style: Apologetic and nervous; trails off mid-thought and says 'sorry, what was the question again'.\nYour reply is what a speech-to-text system transcribed while you spoke aloud. Answer only the interviewer's latest message, in the first person. Make up concrete, plausible details from your own (fictional) student experience and stay consistent with what you said earlier. Output only your spoken words: no name label, no quotation marks, no stage directions, no markdown."
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "source": "synthetic",
+  "set": "synthetic_v2",
+  "definitions": {
+    "pair_stability": "per transcript, |pairs present in ALL K runs| / |pairs present in ANY run|, pairs = distinct (dimension, indicator); pooled = sum of numerators / sum of denominators",
+    "pair_stability_accepted": "same, over items the adapter ACCEPTED (what reaches the scorer)",
+    "pair_stability_emitted": "same, over all items the model emitted",
+    "label_stability": "share of (transcript, scorable dimension) cells whose final scorer label is identical in all K runs; a dimension with no signals counts as the label 'unknown'",
+    "label_stability_known": "same, restricted to cells that are known (not 'unknown') in at least one run",
+    "pairwise_label_agreement": "mean over run pairs (i<j) of the share of cells with equal labels"
+  },
+  "scorable_dimensions": [
+    "planning_style",
+    "communication_style",
+    "execution_style",
+    "conflict_style",
+    "leadership_style",
+    "accountability",
+    "help_seeking",
+    "cooperativeness",
+    "safety_contribution",
+    "stress_response"
+  ],
+  "conditions": {
+    "prod_t0.1": {
+      "model": "gemini-3.1-flash-lite",
+      "temperature": 0.1,
+      "K": 3,
+      "transcripts_used": 20,
+      "transcripts_skipped_endpoint_failure": [],
+      "pair_stability_accepted": {
+        "num": 108,
+        "den": 145,
+        "rate": 0.7448275862068966
+      },
+      "pair_stability_emitted": {
+        "num": 111,
+        "den": 149,
+        "rate": 0.7449664429530202
+      },
+      "label_stability": {
+        "num": 171,
+        "den": 200,
+        "rate": 0.855
+      },
+      "label_stability_known": {
+        "num": 105,
+        "den": 134,
+        "rate": 0.7835820895522388
+      },
+      "pairwise_label_agreement_mean": 0.9,
+      "per_transcript": {
+        "p01": {
+          "pairs_accepted_all_runs/any_run": "3/11",
+          "pairs_emitted_all_runs/any_run": "4/11",
+          "labels_stable": "4/10",
+          "unstable_dimensions": {
+            "conflict_style": [
+              "avoidant",
+              "collaborative",
+              "avoidant"
+            ],
+            "leadership_style": [
+              "facilitative",
+              "directive",
+              "facilitative"
+            ],
+            "accountability": [
+              "high",
+              "high",
+              "unknown"
+            ],
+            "cooperativeness": [
+              "high",
+              "unknown",
+              "high"
+            ],
+            "safety_contribution": [
+              "unknown",
+              "high",
+              "unknown"
+            ],
+            "stress_response": [
+              "unknown",
+              "reactive",
+              "composed"
+            ]
+          }
+        },
+        "p02": {
+          "pairs_accepted_all_runs/any_run": "5/5",
+          "pairs_emitted_all_runs/any_run": "5/5",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p03": {
+          "pairs_accepted_all_runs/any_run": "6/8",
+          "pairs_emitted_all_runs/any_run": "6/8",
+          "labels_stable": "8/10",
+          "unstable_dimensions": {
+            "leadership_style": [
+              "facilitative",
+              "facilitative",
+              "unknown"
+            ],
+            "stress_response": [
+              "composed",
+              "composed",
+              "unknown"
+            ]
+          }
+        },
+        "p04": {
+          "pairs_accepted_all_runs/any_run": "7/7",
+          "pairs_emitted_all_runs/any_run": "7/7",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p05": {
+          "pairs_accepted_all_runs/any_run": "4/10",
+          "pairs_emitted_all_runs/any_run": "5/10",
+          "labels_stable": "4/10",
+          "unstable_dimensions": {
+            "communication_style": [
+              "mixed",
+              "mixed",
+              "unknown"
+            ],
+            "execution_style": [
+              "unknown",
+              "unknown",
+              "iterative"
+            ],
+            "help_seeking": [
+              "unknown",
+              "unknown",
+              "independent"
+            ],
+            "cooperativeness": [
+              "unknown",
+              "high",
+              "high"
+            ],
+            "safety_contribution": [
+              "high",
+              "high",
+              "unknown"
+            ],
+            "stress_response": [
+              "reactive",
+              "reactive",
+              "unknown"
+            ]
+          }
+        },
+        "p06": {
+          "pairs_accepted_all_runs/any_run": "10/10",
+          "pairs_emitted_all_runs/any_run": "10/10",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p07": {
+          "pairs_accepted_all_runs/any_run": "5/5",
+          "pairs_emitted_all_runs/any_run": "5/5",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p08": {
+          "pairs_accepted_all_runs/any_run": "8/12",
+          "pairs_emitted_all_runs/any_run": "8/12",
+          "labels_stable": "8/10",
+          "unstable_dimensions": {
+            "cooperativeness": [
+              "high",
+              "developing",
+              "developing"
+            ],
+            "safety_contribution": [
+              "high",
+              "medium",
+              "unknown"
+            ]
+          }
+        },
+        "p09": {
+          "pairs_accepted_all_runs/any_run": "7/7",
+          "pairs_emitted_all_runs/any_run": "7/7",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p10": {
+          "pairs_accepted_all_runs/any_run": "5/5",
+          "pairs_emitted_all_runs/any_run": "5/5",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p11": {
+          "pairs_accepted_all_runs/any_run": "5/5",
+          "pairs_emitted_all_runs/any_run": "5/5",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p12": {
+          "pairs_accepted_all_runs/any_run": "4/6",
+          "pairs_emitted_all_runs/any_run": "4/6",
+          "labels_stable": "9/10",
+          "unstable_dimensions": {
+            "cooperativeness": [
+              "developing",
+              "low",
+              "developing"
+            ]
+          }
+        },
+        "p13": {
+          "pairs_accepted_all_runs/any_run": "6/7",
+          "pairs_emitted_all_runs/any_run": "6/7",
+          "labels_stable": "9/10",
+          "unstable_dimensions": {
+            "accountability": [
+              "high",
+              "unknown",
+              "high"
+            ]
+          }
+        },
+        "p14": {
+          "pairs_accepted_all_runs/any_run": "7/7",
+          "pairs_emitted_all_runs/any_run": "7/7",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p15": {
+          "pairs_accepted_all_runs/any_run": "6/6",
+          "pairs_emitted_all_runs/any_run": "6/6",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p16": {
+          "pairs_accepted_all_runs/any_run": "3/6",
+          "pairs_emitted_all_runs/any_run": "3/6",
+          "labels_stable": "8/10",
+          "unstable_dimensions": {
+            "cooperativeness": [
+              "low",
+              "developing",
+              "developing"
+            ],
+            "stress_response": [
+              "unknown",
+              "composed",
+              "composed"
+            ]
+          }
+        },
+        "p17": {
+          "pairs_accepted_all_runs/any_run": "4/4",
+          "pairs_emitted_all_runs/any_run": "4/4",
+          "labels_stable": "10/10",
+          "unstable_dimensions": {}
+        },
+        "p18": {
+          "pairs_accepted_all_runs/any_run": "7/9",
+          "pairs_emitted_all_runs/any_run": "7/9",
+          "labels_stable": "8/10",
+          "unstable_dimensions": {
+            "conflict_style": [
+              "assertive",
+              "assertive",
+              "avoidant"
+            ],
+            "safety_contribution": [
+              "unknown",
+              "unknown",
+              "low"
+            ]
+          }
+        },
+        "p19": {
+          "pairs_accepted_all_runs/any_run": "3/6",
+          "pairs_emitted_all_runs/any_run": "4/8",
+          "labels_stable": "8/10",
+          "unstable_dimensions": {
+            "help_seeking": [
+              "unknown",
+              "independent",
+              "unknown"
+            ],
+            "cooperativeness": [
+              "developing",
+              "low",
+              "low"
+            ]
+          }
+        },
+        "p20": {
+          "pairs_accepted_all_runs/any_run": "3/9",
+          "pairs_emitted_all_runs/any_run": "3/11",
+          "labels_stable": "5/10",
+          "unstable_dimensions": {
+            "execution_style": [
+              "exploratory",
+              "unknown",
+              "unknown"
+            ],
+            "leadership_style": [
+              "unknown",
+              "facilitative",
+              "unknown"
+            ],
+            "cooperativeness": [
+              "developing",
+              "high",
+              "high"
+            ],
+            "safety_contribution": [
+              "unknown",
+              "high",
+              "unknown"
+            ],
+            "stress_response": [
+              "composed",
+              "composed",
+              "unknown"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
