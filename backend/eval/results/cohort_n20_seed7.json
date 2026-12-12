@@ -1,0 +1,443 @@
+{
+  "generator": "eval.generate_cohort",
+  "n_low_scorers": 3,
+  "params": {
+    "low_scorer_fraction": 0.15,
+    "max_skills": 3,
+    "min_skills": 1,
+    "n": 20,
+    "seed": 7,
+    "with_skills": true
+  },
+  "rubric_schema_version": "v1",
+  "students": [
+    {
+      "id": "syn-000",
+      "low_scorer": false,
+      "name": "Synthetic 000",
+      "skills": {
+        "documentation": 0.4182
+      },
+      "traits": {
+        "accountability": "high",
+        "communication_style": "async",
+        "conflict_style": "collaborative",
+        "cooperativeness": "developing",
+        "execution_style": "methodical",
+        "help_seeking": "independent",
+        "leadership_style": "directive",
+        "planning_style": "adaptive",
+        "safety_contribution": "medium",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-001",
+      "low_scorer": false,
+      "name": "Synthetic 001",
+      "skills": {
+        "algorithms": 0.5567
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "async",
+        "conflict_style": "assertive",
+        "cooperativeness": "developing",
+        "execution_style": "exploratory",
+        "help_seeking": "proactive",
+        "leadership_style": "directive",
+        "planning_style": "planner",
+        "safety_contribution": "high",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-002",
+      "low_scorer": false,
+      "name": "Synthetic 002",
+      "skills": {
+        "data analysis": 0.3724,
+        "project management": 0.5477,
+        "research": 0.0628
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "avoidant",
+        "cooperativeness": "high",
+        "execution_style": "iterative",
+        "help_seeking": "independent",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "medium",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-003",
+      "low_scorer": false,
+      "name": "Synthetic 003",
+      "skills": {
+        "communication": 0.699,
+        "data analysis": 0.2441
+      },
+      "traits": {
+        "accountability": "high",
+        "communication_style": "mixed",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "methodical",
+        "help_seeking": "reactive",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "high",
+        "stress_response": "reactive"
+      }
+    },
+    {
+      "id": "syn-004",
+      "low_scorer": true,
+      "name": "Synthetic 004",
+      "skills": {
+        "backend": 0.1181,
+        "project management": 0.4181
+      },
+      "traits": {
+        "accountability": "low",
+        "communication_style": "sync",
+        "conflict_style": "assertive",
+        "cooperativeness": "low",
+        "execution_style": "exploratory",
+        "help_seeking": "independent",
+        "leadership_style": "facilitative",
+        "planning_style": "adaptive",
+        "safety_contribution": "low",
+        "stress_response": "reactive"
+      }
+    },
+    {
+      "id": "syn-005",
+      "low_scorer": false,
+      "name": "Synthetic 005",
+      "skills": {
+        "frontend": 0.5799,
+        "project management": 0.4562
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "async",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "iterative",
+        "help_seeking": "independent",
+        "leadership_style": "directive",
+        "planning_style": "spontaneous",
+        "safety_contribution": "high",
+        "stress_response": "withdraws"
+      }
+    },
+    {
+      "id": "syn-006",
+      "low_scorer": false,
+      "name": "Synthetic 006",
+      "skills": {
+        "devops": 0.0226,
+        "documentation": 0.4617,
+        "research": 0.168
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "collaborative",
+        "cooperativeness": "high",
+        "execution_style": "iterative",
+        "help_seeking": "proactive",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "high",
+        "stress_response": "reactive"
+      }
+    },
+    {
+      "id": "syn-007",
+      "low_scorer": false,
+      "name": "Synthetic 007",
+      "skills": {
+        "backend": 0.4492,
+        "communication": 0.5494
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "avoidant",
+        "cooperativeness": "developing",
+        "execution_style": "methodical",
+        "help_seeking": "independent",
+        "leadership_style": "facilitative",
+        "planning_style": "planner",
+        "safety_contribution": "high",
+        "stress_response": "reactive"
+      }
+    },
+    {
+      "id": "syn-008",
+      "low_scorer": false,
+      "name": "Synthetic 008",
+      "skills": {
+        "communication": 0.1513
+      },
+      "traits": {
+        "accountability": "high",
+        "communication_style": "sync",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "exploratory",
+        "help_seeking": "reactive",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "medium",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-009",
+      "low_scorer": false,
+      "name": "Synthetic 009",
+      "skills": {
+        "devops": 0.6098,
+        "ml": 0.3186
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "async",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "methodical",
+        "help_seeking": "reactive",
+        "leadership_style": "emergent",
+        "planning_style": "adaptive",
+        "safety_contribution": "medium",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-010",
+      "low_scorer": true,
+      "name": "Synthetic 010",
+      "skills": {
+        "frontend": 0.8995
+      },
+      "traits": {
+        "accountability": "low",
+        "communication_style": "mixed",
+        "conflict_style": "collaborative",
+        "cooperativeness": "low",
+        "execution_style": "exploratory",
+        "help_seeking": "independent",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "low",
+        "stress_response": "withdraws"
+      }
+    },
+    {
+      "id": "syn-011",
+      "low_scorer": false,
+      "name": "Synthetic 011",
+      "skills": {
+        "backend": 0.9847
+      },
+      "traits": {
+        "accountability": "high",
+        "communication_style": "mixed",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "iterative",
+        "help_seeking": "proactive",
+        "leadership_style": "facilitative",
+        "planning_style": "adaptive",
+        "safety_contribution": "high",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-012",
+      "low_scorer": true,
+      "name": "Synthetic 012",
+      "skills": {
+        "project management": 0.1513
+      },
+      "traits": {
+        "accountability": "low",
+        "communication_style": "async",
+        "conflict_style": "assertive",
+        "cooperativeness": "low",
+        "execution_style": "methodical",
+        "help_seeking": "proactive",
+        "leadership_style": "emergent",
+        "planning_style": "spontaneous",
+        "safety_contribution": "low",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-013",
+      "low_scorer": false,
+      "name": "Synthetic 013",
+      "skills": {
+        "devops": 0.3642,
+        "project management": 0.1228
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "avoidant",
+        "cooperativeness": "high",
+        "execution_style": "exploratory",
+        "help_seeking": "independent",
+        "leadership_style": "directive",
+        "planning_style": "planner",
+        "safety_contribution": "medium",
+        "stress_response": "withdraws"
+      }
+    },
+    {
+      "id": "syn-014",
+      "low_scorer": false,
+      "name": "Synthetic 014",
+      "skills": {
+        "communication": 0.5163,
+        "frontend": 0.2052
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "assertive",
+        "cooperativeness": "developing",
+        "execution_style": "iterative",
+        "help_seeking": "proactive",
+        "leadership_style": "facilitative",
+        "planning_style": "spontaneous",
+        "safety_contribution": "high",
+        "stress_response": "withdraws"
+      }
+    },
+    {
+      "id": "syn-015",
+      "low_scorer": false,
+      "name": "Synthetic 015",
+      "skills": {
+        "devops": 0.9083,
+        "ml": 0.3557
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "collaborative",
+        "cooperativeness": "high",
+        "execution_style": "methodical",
+        "help_seeking": "independent",
+        "leadership_style": "emergent",
+        "planning_style": "adaptive",
+        "safety_contribution": "medium",
+        "stress_response": "withdraws"
+      }
+    },
+    {
+      "id": "syn-016",
+      "low_scorer": false,
+      "name": "Synthetic 016",
+      "skills": {
+        "data analysis": 0.4928,
+        "ml": 0.731,
+        "testing": 0.9896
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "mixed",
+        "conflict_style": "collaborative",
+        "cooperativeness": "developing",
+        "execution_style": "exploratory",
+        "help_seeking": "independent",
+        "leadership_style": "facilitative",
+        "planning_style": "planner",
+        "safety_contribution": "medium",
+        "stress_response": "reactive"
+      }
+    },
+    {
+      "id": "syn-017",
+      "low_scorer": false,
+      "name": "Synthetic 017",
+      "skills": {
+        "backend": 0.2268
+      },
+      "traits": {
+        "accountability": "high",
+        "communication_style": "sync",
+        "conflict_style": "avoidant",
+        "cooperativeness": "high",
+        "execution_style": "iterative",
+        "help_seeking": "reactive",
+        "leadership_style": "emergent",
+        "planning_style": "spontaneous",
+        "safety_contribution": "high",
+        "stress_response": "composed"
+      }
+    },
+    {
+      "id": "syn-018",
+      "low_scorer": false,
+      "name": "Synthetic 018",
+      "skills": {
+        "documentation": 0.7823
+      },
+      "traits": {
+        "accountability": "developing",
+        "communication_style": "sync",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "methodical",
+        "help_seeking": "reactive",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "medium",
+        "stress_response": "withdraws"
+      }
+    },
+    {
+      "id": "syn-019",
+      "low_scorer": false,
+      "name": "Synthetic 019",
+      "skills": {
+        "backend": 0.9931,
+        "communication": 0.0275,
+        "research": 0.5908
+      },
+      "traits": {
+        "accountability": "high",
+        "communication_style": "sync",
+        "conflict_style": "assertive",
+        "cooperativeness": "high",
+        "execution_style": "methodical",
+        "help_seeking": "proactive",
+        "leadership_style": "emergent",
+        "planning_style": "planner",
+        "safety_contribution": "high",
+        "stress_response": "reactive"
+      }
+    }
+  ],
+  "trait_dimensions": [
+    "planning_style",
+    "communication_style",
+    "execution_style",
+    "conflict_style",
+    "leadership_style",
+    "accountability",
+    "help_seeking",
+    "cooperativeness",
+    "safety_contribution",
+    "stress_response"
+  ]
+}

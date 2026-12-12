@@ -1,0 +1,107 @@
+{
+  "definition": "A partition is the set of teams, each team the set of its student IDs (compared as a frozenset of frozensets), so neither team order nor member order matters. Two runs are identical iff their partitions are equal under this definition.",
+  "N": 20,
+  "R": 100,
+  "team_size": 4,
+  "n_teams": 5,
+  "config": "TeamGenerationRequest defaults: profile 'legacy', floor_policy 'one_low_per_team', default weights, no familiarity edges, no preference entries",
+  "real_system": {
+    "former": "app.matching.form_teams (via eval.determinism_harness._form)",
+    "identical_to_run_1": 100,
+    "out_of": 100,
+    "distinct_partitions": 1
+  },
+  "cross_process": {
+    "hashseeds": [
+      1,
+      2,
+      3,
+      17,
+      42,
+      12345
+    ],
+    "runs": [
+      {
+        "PYTHONHASHSEED": 1,
+        "equals_in_process_run_1": true
+      },
+      {
+        "PYTHONHASHSEED": 2,
+        "equals_in_process_run_1": true
+      },
+      {
+        "PYTHONHASHSEED": 3,
+        "equals_in_process_run_1": true
+      },
+      {
+        "PYTHONHASHSEED": 17,
+        "equals_in_process_run_1": true
+      },
+      {
+        "PYTHONHASHSEED": 42,
+        "equals_in_process_run_1": true
+      },
+      {
+        "PYTHONHASHSEED": 12345,
+        "equals_in_process_run_1": true
+      }
+    ],
+    "all_equal_in_process_result": true
+  },
+  "shuffled_input_order": {
+    "orders": 20,
+    "shuffle_seeds": "0..19",
+    "identical_to_in_process_run_1": 20
+  },
+  "shuffle_baseline": {
+    "former": "eval.determinism_harness.random_shuffle_former (os.urandom-seeded shuffle, chunked into production team sizes)",
+    "differ_from_its_run_1": 99,
+    "compared_runs": 99,
+    "out_of_R": 100,
+    "differ_fraction_of_compared": 1.0,
+    "differ_fraction_of_R": 0.99,
+    "distinct_partitions": 100
+  },
+  "partition_real_system": [
+    [
+      "syn-000",
+      "syn-005",
+      "syn-009",
+      "syn-019"
+    ],
+    [
+      "syn-001",
+      "syn-002",
+      "syn-007",
+      "syn-018"
+    ],
+    [
+      "syn-003",
+      "syn-010",
+      "syn-011",
+      "syn-013"
+    ],
+    [
+      "syn-004",
+      "syn-006",
+      "syn-008",
+      "syn-016"
+    ],
+    [
+      "syn-012",
+      "syn-014",
+      "syn-015",
+      "syn-017"
+    ]
+  ],
+  "provenance": {
+    "cohort_file": "eval/results/cohort_n20_seed7.json",
+    "cohort_sha256": "1e8353d129a616ad9d6c7d4eb6db517f4fa105cd7342720828809b0f9dcd6e19",
+    "generator_cmd": "",
+    "report_cmd": "python3 -m eval.determinism_report eval/results/cohort_n20_seed7.json --runs 100",
+    "git_commit": "1e5d5672851d0a1934df288ae7e719b234d9ff40",
+    "python": "3.12.10",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "elapsed_seconds": 4.86
+  }
+}
